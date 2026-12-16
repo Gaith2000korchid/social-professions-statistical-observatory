@@ -24,8 +24,8 @@ work professions in France** (DREES *enquête Écoles*). It covers:
 > **Status: phases 1-9 done locally** (sources, import and quality, public
 > data analysis, synthetic population and sampling, non-response and
 > imputation, weighting and calibration, SQL and reproducibility, reports).
-> The GitHub Actions workflow is written but **has not run on GitHub yet**.
-> Phase 10 (publication) is prepared but not executed. See
+> The GitHub Actions workflow **passes on Ubuntu 24.04** (first green run on
+> 2026-12-16, private repository). Phase 10 (public release) awaits approval. See
 > [PROGRESS.md](PROGRESS.md) (in French).
 
 This is a demonstration project. It does **not** reproduce the official DREES
@@ -237,7 +237,10 @@ Details: [docs/methodology.md](docs/methodology.md). Limits:
   8. comparison of the internal xlsx reader with readxl;
   9. Quarto rendering.
 
-  **This workflow has not been executed on GitHub yet.**
+  First green run: 2026-12-16 (Linux: 62 + 5 tests, 423 expectations, 0
+  failed, 0 skipped; readxl agrees on every cell value, see
+  `ci/compare_readxl.R` for the 20 explained text-representation
+  differences).
 
 ## Limitations
 
@@ -280,7 +283,7 @@ The project actually executes the following tools and methods:
   - `testthat`, with negative tests;
   - Quarto reports.
 
-The GitHub Actions workflow is written but not yet run. `mice` and
+The GitHub Actions workflow runs on Linux only. `mice` and
 `ggplot2` were not used, because they could not be loaded on the
 development machine.
 

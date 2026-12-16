@@ -1,6 +1,5 @@
 # Continuous integration on Linux (Ubuntu 24.04).
-# NOT YET EXECUTED ON GITHUB: written and checked locally only (the repository
-# has no remote). The first run on GitHub is the actual validation.
+# First green run on GitHub: 2026-12-16.
 #
 # Every step must succeed: a failed check fails the job (no continue-on-error).
 # Data-dependent tests run with SPSO_REQUIRE_DATA=1, so a missing input makes

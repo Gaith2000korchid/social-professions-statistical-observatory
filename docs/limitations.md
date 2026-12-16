@@ -145,9 +145,8 @@
   not authorised. Everything was run under R 4.6.2 for Windows. A GitHub
   Actions workflow (`.github/workflows/ci.yml`, Ubuntu 24.04) is written
   for the full pipeline, tests, quick simulation, SQLite build, readxl
-  comparison and Quarto rendering, but it **has not been executed on
-  GitHub yet** (no remote repository). Still to validate on Linux: that
-  workflow, ggplot2, mice comparison of the multiple imputation.
+  comparison and Quarto rendering; it passed on GitHub on 2026-12-16.
+  Not done: ggplot2, and a comparison of the multiple imputation with mice.
 * **Reports.** rmarkdown cannot be loaded here (`htmltools.dll` blocked):
   the reports are rendered by `knitr::knit()` then `quarto render` on the
   markdown (`scripts/render_reports.R`). The native Quarto route is used
