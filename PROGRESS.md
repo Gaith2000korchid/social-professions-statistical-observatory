@@ -1,5 +1,33 @@
 # Journal d'avancement - Social Professions Statistical Observatory
 
+## Lot F - Publication contrôlée en dépôt privé et validation CI (16 décembre 2026)
+
+Dépôt **privé** `Gaith2000korchid/social-professions-statistical-observatory`
+(description et 16 topics configurés). Licence MIT pour le code original
+(`LICENSE`, avec clause de périmètre excluant les données tierces) ;
+attribution DREES dans `NOTICE.md` (jeu de données mis à jour le 29/10/2026,
+licence non renseignée, régime du CRPA). Figure F20 redessinée à partir de
+son CSV (`scripts/redraw_figure_f20.R`, CSV inchangé, sans Monte-Carlo).
+
+Problèmes révélés par la CI Linux et corrigés :
+
+| Run | Échec | Cause | Correction |
+| --- | --- | --- | --- |
+| 1 | comparaison readxl | 20 cellules de texte différentes (comptes seulement) | détail cellule par cellule ajouté |
+| 2 | comparaison readxl | 16 sauts de ligne CRLF (le lecteur interne applique la normalisation XML 1.0, readxl garde le CR), 3 segments d'espace en texte enrichi supprimés par readxl, 1 cellule faite d'espaces lue vide par readxl ; aucune valeur numérique différente | classement par règles vérifiées sur les valeurs ; tout écart non expliqué échoue toujours |
+| 3 | rendu des rapports | voie Quarto native : chemins d'images absolus lus comme relatifs par pandoc, 0 image intégrée (détecté par les contrôles de rendu) | chemins relatifs au document ; les deux voies testées |
+| 5 | - | **succès** | - |
+
+Résultats Linux (run vert) : restauration renv (67 binaires, aucune
+compilation) ; téléchargement et SHA-256 vérifiés ; 8 sorties publiques et
+16 sorties synthétiques et Monte-Carlo définitif identiques aux versions
+engagées (tolérance 1e-8) ; tests statistiques 62 tests / 396 assertions et
+tests de la base 5 / 27, 0 échec, 0 ignoré, 0 avertissement (calage avec
+survey et icarus inclus) ; Monte-Carlo rapide 40 120 clés attendues, aucune
+manquante ni dupliquée ; base SQLite idempotente, 12 contrôles, 866
+comparaisons SQL/R sans écart ; deux rapports rendus (12 et 7 images
+intégrées, 0 erreur).
+
 ## Lot E - Audit final et préparation de la publication (16 décembre 2026)
 
 Statut : **audit terminé, publication préparée mais non exécutée** (aucun
