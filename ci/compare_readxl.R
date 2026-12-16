@@ -19,6 +19,8 @@ same_value <- function(a, b) {
   ok
 }
 
+details <- list()
+
 compare_one <- function(source_id) {
   wb <- read_raw_workbook(source_id)
   path <- source_path(source_id)
@@ -35,6 +37,9 @@ compare_one <- function(source_id) {
     other <- data.frame(row = idx[, 1], col = idx[, 2], value_rx = m[idx], stringsAsFactors = FALSE)
     j <- merge(own[, c("row", "col", "value")], other, by = c("row", "col"), all = TRUE)
     both <- !is.na(j$value) & !is.na(j$value_rx)
+    diff <- !both | !same_value(ifelse(is.na(j$value), "", j$value), ifelse(is.na(j$value_rx), "", j$value_rx))
+    if (any(diff)) details[[length(details) + 1]] <<- data.frame(source_id = source_id, sheet = sh,
+      cell = paste0(col_int_to_letters(j$col[diff]), j$row[diff]), internal = j$value[diff], readxl = j$value_rx[diff])
     data.frame(source_id = source_id, sheet = sh, n_internal = nrow(own), n_readxl = nrow(other),
                n_missing = sum(is.na(j$value_rx)), n_extra = sum(is.na(j$value)),
                n_different = sum(!same_value(j$value[both], j$value_rx[both])))
@@ -45,6 +50,10 @@ res <- do.call(rbind, lapply(read_sources()$source_id, compare_one))
 dir.create(proj_path("results", "quality"), showWarnings = FALSE)
 write_csv_utf8(res, proj_path("results", "quality", "xlsx_reader_vs_readxl.csv"))
 print(res, row.names = FALSE)
+det <- if (length(details)) do.call(rbind, details) else
+  data.frame(source_id = character(), sheet = character(), cell = character(), internal = character(), readxl = character())
+write_csv_utf8(det, proj_path("results", "quality", "xlsx_reader_vs_readxl_details.csv"))
+if (nrow(det)) { cat("\nCells that differ (internal reader vs readxl):\n"); print(det, row.names = FALSE) }
 bad <- res$n_missing + res$n_extra + res$n_different
 cat(sprintf("readxl %s: %d sheets, %d internal cells, %d differences\n",
             as.character(utils::packageVersion("readxl")), nrow(res), sum(res$n_internal), sum(bad)))

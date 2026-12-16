@@ -154,5 +154,6 @@ jobs:
             results/database/*.csv
             results/quality/test_summary.csv
             results/quality/xlsx_reader_vs_readxl.csv
+            results/quality/xlsx_reader_vs_readxl_details.csv
             results/fast/
           if-no-files-found: warn
