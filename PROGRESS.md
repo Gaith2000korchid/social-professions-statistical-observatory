@@ -1,5 +1,23 @@
 # Journal d'avancement - Social Professions Statistical Observatory
 
+## Lot G - Publication définitive (16 décembre 2026)
+
+Contrôles avant exposition : historique Git, fichiers versionnés et journaux
+CI sans secret, sans données brutes DREES ni `PROJECT_PLAN.txt` ; le journal
+d'un run d'échec du lot F, qui citait des textes DREES complets, et les
+artefacts antérieurs ont été supprimés. Le détail readxl publié en artefact
+ne garde plus qu'un extrait de 50 caractères, la longueur et un MD5.
+
+- Dépôt rendu **public** (description et 16 topics conservés).
+- Vitrine GitHub Pages (`site/index.html`, workflow `pages.yml`) : page
+  d'accueil et les deux rapports seulement, vérifiés sans authentification
+  (HTTP 200, fichiers identiques aux versions engagées, 12 et 7 figures
+  intégrées, 35 formules MathML, ancres internes toutes résolues, rendu
+  contrôlé par captures).
+- Release **v1.0.0** : tag annoté sur `f609bc7` (CI verte, run
+  49896196032), notes en anglais avec les limites scientifiques, les deux
+  rapports HTML joints (MD5 identiques à la version engagée).
+
 ## Lot F - Publication contrôlée en dépôt privé et validation CI (16 décembre 2026)
 
 Dépôt **privé** `Gaith2000korchid/social-professions-statistical-observatory`
