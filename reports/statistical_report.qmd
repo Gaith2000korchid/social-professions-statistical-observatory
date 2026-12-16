@@ -1,0 +1,329 @@
+---
+title: "Formations aux professions sociales : rapport statistique sur l'enquête Écoles 2024"
+subtitle: "Observatoire statistique des professions sociales (projet de démonstration)"
+date: today
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    html-math-method: mathml
+    df-print: kable
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+source("_common.R")
+ind <- rd("results", "tables", "indicators_2024.csv")
+dip <- rd("data", "processed", "ref_diplomas.csv")
+geo <- rd("data", "processed", "ref_geography.csv")
+qcs <- rd("results", "quality", "qc_summary.csv")
+qci <- rd("results", "quality", "qc_issues.csv")
+repro <- rd("results", "tables", "drees_reproduction.csv")
+ann <- rd("results", "tables", "series_annual_totals.csv")
+per <- rd("results", "tables", "series_period_changes.csv")
+nat <- rd("data", "processed", "ecoles2024_national_long.csv")
+ser <- rd("data", "processed", "series_longues_long.csv")
+src <- rd("config", "sources.csv")
+sqlcmp <- rd("results", "database", "sql_vs_r_comparison.csv")
+iv <- function(indicator, group = "ALL", category = NA) {
+  x <- ind[ind$indicator == indicator & ind$group == group, ]
+  x <- if (is.na(category)) x[is.na(x$category) | x$category == "", ] else x[x$category == category, ]
+  x$value[1]
+}
+by_dip <- function(indicator) {
+  x <- ind[ind$indicator == indicator & ind$dimension == "diploma" & (is.na(ind$category) | ind$category == ""), ]
+  stats::setNames(x$value, x$group)
+}
+e24 <- iv("enrolled_total"); e25 <- ann$total[ann$measure == "enrolled_total" & ann$year == 2025]
+st <- table(nat$value_status)
+```
+
+::: {.callout-note}
+**Périmètre.** Ce rapport exploite uniquement les fichiers publics de la DREES
+(enquête Écoles, données 2024, et séries longues 1967-2025). Ce sont des
+tableaux agrégés, pas des microdonnées. Aucune valeur protégée par le secret
+statistique n'est reconstituée. Toutes les valeurs citées sont lues dans les
+fichiers produits par le pipeline (`results/`, et `data/processed/` régénéré localement à partir des fichiers DREES vérifiés). Les graphiques, communs avec le README anglophone, sont libellés en anglais ; leurs légendes sont en français.
+:::
+
+# Résumé exécutif
+
+- En 2024, `r fmt(e24)` étudiants sont inscrits dans une formation sociale
+  (`r fmt(iv("programmes_total"))` formations). Les femmes en représentent
+  `r fmt(iv("share_women_enrolled"), 1)` %.
+- La série longue indique `r fmt(e25)` inscrits en 2025, soit
+  `r fmt(ann$change_pct_total[ann$measure == "enrolled_total" & ann$year == 2025], 1)` %
+  sur un an.
+- Le taux de réussite à l'examen (voie classique) atteint
+  `r fmt(iv("success_rate"), 1)` % : `r fmt(iv("graduates_standard"))` diplômés
+  pour `r fmt(iv("candidates_exam_standard"))` candidats. Le taux d'interruption
+  définitive publié est de `r fmt(iv("interruption_rate_definitive"), 1)` %.
+- Sur `r nrow(repro)` chiffres du communiqué de la DREES,
+  `r sum(repro$status == "reproduced")` sont reproduits à l'arrondi près et
+  `r sum(repro$status == "consistent with lower bound")` est cohérent avec la
+  borne inférieure annoncée. `r sum(repro$status == "not reproduced")` n'est pas
+  reproduit et `r sum(repro$status == "not computable")` ne sont pas calculables
+  à partir des fichiers téléchargés (@sec-drees).
+- Les `r nrow(qcs)` règles de contrôle signalent
+  `r sum(qci$classification == "anomaly")` anomalies de source et
+  `r sum(qci$classification == "minor_discrepancy")` écarts mineurs. Ces
+  valeurs sont conservées telles que publiées et documentées.
+- Les indicateurs recalculés en SQL (SQLite) concordent avec ceux calculés en R :
+  `r sum(sqlcmp$n_compared)` comparaisons, `r sum(sqlcmp$n_mismatch)` écart.
+
+# Sources et périmètre de l'enquête Écoles
+
+L'enquête Écoles de la DREES recense chaque année les établissements de
+formation aux professions sociales : inscrits, entrants, interruptions,
+candidats, diplômés, financements. Deux fichiers sont utilisés, chacun
+vérifié par son empreinte SHA-256 avant toute lecture :
+
+```{r}
+#| label: tbl-sources
+kt(data.frame(Source = src$source_id, Fichier = basename(src$local_path),
+              `SHA-256 (début)` = substr(src$reference_sha256, 1, 16),
+              `Taille (octets)` = fmt(as.numeric(src$reference_size_bytes)), check.names = FALSE),
+   caption = "Fichiers sources et empreintes de référence (config/sources.csv)")
+```
+
+**Millésime.** Les tableaux détaillés analysés ici portent sur l'année 2024
+(classeur publié le 31/10/2025). La DREES a publié le 29/10/2026 le classeur
+« données Ecoles 2025 ». Il n'est pas exploité dans ce rapport : seules les
+séries longues, publiées le même jour, fournissent des valeurs 2025.
+
+Le périmètre couvre `r nrow(dip)` diplômes du travail social, des niveaux 3
+à 7 du RNCP. Les données régionales portent sur
+`r sum(geo$geo_level %in% c("region_metro", "region_drom"))` régions
+(métropole et DROM). L'unité de compte est la *formation*, pas
+l'établissement : les fichiers publics ne dénombrent pas les établissements.
+
+# Importation et harmonisation
+
+Les classeurs sont lus par un lecteur xlsx interne (dézippage et XML), car
+le contrôle d'applications de Windows bloque readxl sur la machine de
+développement. Chaque cellule est transformée en une ligne d'un tableau
+long qui conserve sa provenance (feuille, cellule, libellés de ligne et de
+colonne). Le statut de chaque valeur est conservé et ne se confond jamais
+avec un zéro :
+
+```{r}
+#| label: tbl-status
+lab <- c(observed = "observée", suppressed = "secret statistique (s.)",
+         not_applicable = "sans objet (-)", not_available = "non disponible (n.d)")
+kt(data.frame(Statut = names(st), Signification = unname(lab[names(st)]), Cellules = as.integer(st)),
+   caption = "Statut des valeurs du tableau national (ecoles2024_national_long.csv)")
+```
+
+Sur les `r fmt(st[["observed"]])` valeurs observées,
+`r fmt(sum(nat$value_status == "observed" & as.numeric(nat$value) == 0, na.rm = TRUE))`
+sont des zéros réellement publiés. Une cellule couverte par le secret
+statistique reste vide : elle n'est ni imputée ni remplacée par zéro.
+
+# Contrôles qualité et anomalies
+
+Les `r nrow(qcs)` règles couvrent la structure du classeur, l'additivité
+(sexes, années de formation, régions), les bornes et la cohérence entre le
+classeur 2024 et les séries longues. Les écarts sont classés : *anomalie* de
+la source, *écart mineur*, *hétérogénéité de présentation*, ou
+*particularité statistique* (une valeur inhabituelle mais plausible).
+
+```{r}
+#| label: tbl-qc
+tab <- as.data.frame.matrix(table(qci$classification, qci$status))
+cl <- c(anomaly = "anomalie de la source", minor_discrepancy = "écart mineur",
+        presentation_heterogeneity = "hétérogénéité de présentation",
+        statistical_particularity = "particularité statistique")
+kt(data.frame(Classement = unname(cl[rownames(tab)]),
+              `Contrôles en échec` = if ("fail" %in% names(tab)) tab$fail else 0L,
+              `Signalements` = if ("flag" %in% names(tab)) tab$flag else 0L, check.names = FALSE),
+   caption = "Résultats des contrôles par classement (qc_issues.csv)")
+```
+
+```{r}
+#| label: tbl-anomalies
+a <- qci[qci$classification == "anomaly", c("rule_id", "source_sheet", "scope", "observed", "expected", "difference")]
+# integers without decimals, other values with 2 decimals (French format)
+num <- function(x) vapply(as.numeric(x), function(v) fmt(v, if (is.na(v) || v == round(v)) 0 else 2), "")
+a$observed <- num(a$observed); a$expected <- num(a$expected); a$difference <- num(a$difference)
+kt(utils::head(a, 15), caption = "Anomalies de source détectées (valeurs conservées telles que publiées)",
+   col.names = c("Règle", "Feuille", "Portée", "Observé", "Attendu", "Écart"))
+```
+
+Exemple notable : les candidats Parcoursup au DEEJE sont publiés avec 0
+femme et 0 homme pour un total de 12 269. Une reconstruction conditionnelle
+est proposée dans une colonne distincte, mais elle n'est pas utilisée par
+défaut (registre des anomalies, `docs/anomalies_register.md`).
+**Aucune observation inhabituelle n'est supprimée.**
+
+# Analyse nationale
+
+```{r}
+#| label: tbl-diplomas
+dd <- data.frame(diploma_code = names(by_dip("enrolled_total")), enrolled = by_dip("enrolled_total"))
+dd$women <- by_dip("share_women_enrolled")[dd$diploma_code]
+dd$success <- by_dip("success_rate")[dd$diploma_code]
+dd$interr <- by_dip("interruption_rate_definitive")[dd$diploma_code]
+dd$label <- ifelse(dd$diploma_code == "ALL", "Ensemble", dip$diploma_label_fr[match(dd$diploma_code, dip$diploma_code)])
+dd <- dd[order(dd$diploma_code == "ALL", -dd$enrolled), ]
+kt(data.frame(Code = dd$diploma_code, Diplôme = dd$label, Inscrits = fmt(dd$enrolled),
+              `Femmes (%)` = fmt(dd$women, 1), `Réussite (%)` = fmt(dd$success, 1),
+              `Interruption définitive (%)` = fmt(dd$interr, 1), check.names = FALSE),
+   caption = "Indicateurs 2024 par diplôme (indicators_2024.csv ; vide = composante non publiée ou secret)")
+```
+
+```{r}
+#| results: asis
+fig("F04_enrolment_by_diploma_2024.png", "Inscrits par diplôme en 2024", "enrol-dip")
+fig("F05_share_women_by_diploma_2024.png", "Part des femmes parmi les inscrits, par diplôme, 2024", "women")
+```
+
+```{r}
+dx <- dd[dd$diploma_code != "ALL", ]
+top2 <- dx$diploma_code[order(-dx$enrolled)][1:2]
+w <- dx[!is.na(dx$women), ]
+```
+
+Le `r top2[1]` et le `r top2[2]` réunissent à eux deux
+`r fmt(100 * sum(dx$enrolled[dx$diploma_code %in% top2]) / e24, 1)` % des
+inscrits. Les femmes sont majoritaires dans tous les diplômes où leur part
+est publiée, de `r fmt(min(w$women), 1)` % (`r w$diploma_code[which.min(w$women)]`)
+à `r fmt(max(w$women), 1)` % (`r w$diploma_code[which.max(w$women)]`)
+(@fig-women).
+
+# Analyse territoriale
+
+```{r}
+#| label: tbl-regions
+rg <- ind[ind$indicator == "enrolled_by_region", c("group", "value")]
+rg$share <- ind$value[ind$indicator == "share_enrolled_by_region"][match(rg$group, ind$group[ind$indicator == "share_enrolled_by_region"])]
+rg$prog <- ind$value[ind$indicator == "programmes_total_by_region"][match(rg$group, ind$group[ind$indicator == "programmes_total_by_region"])]
+rg$name <- geo$geo_name[match(rg$group, geo$geo_code)]
+rg <- rg[order(-rg$value), ]
+kt(data.frame(Région = rg$name, Inscrits = fmt(rg$value), `Part de la France (%)` = fmt(rg$share, 1),
+              Formations = fmt(rg$prog), check.names = FALSE),
+   caption = "Inscrits et formations par région, 2024 (tous diplômes)")
+```
+
+```{r}
+#| results: asis
+fig("F06_enrolment_by_region_2024.png", "Inscrits par région en 2024", "regions")
+```
+
+La somme des régions est égale au total France pour chaque indicateur
+contrôlé (règle d'additivité régionale, vérifiée aussi en SQL). Les DROM
+comptent peu d'inscrits : la part d'une petite région est donc sensible
+aux arrondis et au secret statistique sur les ventilations fines.
+
+# Évolution historique
+
+```{r}
+#| results: asis
+fig("F01_enrolment_total_1982_2024.png", "Inscrits en formation sociale, 1982-2024", "hist-total")
+fig("F02_enrolment_main_diplomas_1982_2024.png", "Inscrits dans les principaux diplômes, 1982-2024", "hist-dip")
+```
+
+```{r}
+#| label: tbl-periods
+p <- per[per$measure == "enrolled_total", ]
+kt(data.frame(Période = paste(p$from, p$to, sep = "-"), Début = fmt(p$value_from), Fin = fmt(p$value_to),
+              `Évolution (%)` = fmt(p$change_pct, 1), `Moyenne annuelle (%)` = fmt(p$annual_avg_pct, 2),
+              check.names = FALSE),
+   caption = "Évolution des inscrits par période, à périmètre constant (tous diplômes hors DPF et MJPM)")
+```
+
+Les comparaisons de longue période tiennent compte des ruptures de série.
+Le DPF et le MJPM ne figurent dans les séries que depuis 2020 : ils sont
+exclus des comparaisons qui chevauchent cette année. Les autres ruptures
+sont le reclassement des niveaux en 2021, le changement de définition des
+taux en 2022, la création de l'AES en 2016 et l'absence d'enquête en 2001.
+
+# Répartition par diplôme et parcours
+
+```{r}
+#| results: asis
+fig("F10_programmes_legal_status_2024.png", "Formations par statut juridique de l'établissement, 2024", "status")
+fig("F11_funding_2024.png", "Financement des formations, 2024", "funding")
+fig("F12_routes_to_diploma_2024.png", "Voies d'accès au diplôme (examen, VAE, allègements), 2024", "routes")
+```
+
+Les parts de financement sont à lire avec prudence. Pour cinq diplômes, le
+nombre de financements est inférieur au nombre d'inscrits, alors que la note
+de la feuille indique le contraire : il s'agit probablement d'une
+non-réponse partielle aux questions de financement (anomalie A4).
+
+# Effectifs, réussite, interruptions et diplômés
+
+```{r}
+#| results: asis
+fig("F07_success_rate_by_diploma_2024.png", "Taux de réussite à l'examen par diplôme, 2024", "success")
+fig("F08_interruption_reasons_2024.png", "Motifs d'interruption de formation, 2024", "reasons")
+fig("F09_interruption_rates_2011_2025.png", "Taux d'interruption, 2011-2025 (séries longues)", "interr")
+fig("F03_graduates_1967_2024.png", "Diplômés, 1967-2024", "graduates")
+```
+
+Le taux de réussite est recalculé : diplômés de la voie classique divisés
+par les candidats présentés. Il n'est calculé que si les deux composantes
+sont observées. Les taux d'interruption, eux, sont repris tels que publiés,
+car leur dénominateur (une approximation des inscrits du semestre) n'est
+pas diffusé. Les séries longues révisent légèrement les taux d'interruption
+2024 par rapport au classeur 2024.
+
+# Comparaison avec la DREES {#sec-drees}
+
+Chaque chiffre du communiqué de presse est soit extrait directement (lecture
+d'une cellule publiée), soit recalculé à partir de ses composantes. Il est
+déclaré *reproduit* lorsque l'écart ne dépasse pas la moitié de la
+précision publiée.
+
+```{r}
+#| label: tbl-drees
+r <- repro
+sl <- c(reproduced = "reproduit", `not reproduced` = "non reproduit", `not computable` = "non calculable",
+        `consistent with lower bound` = "cohérent avec la borne inférieure")
+kt(as.data.frame(table(Statut = unname(sl[r$status]))), caption = "Reproduction des chiffres publiés par la DREES",
+   col.names = c("Statut", "Nombre de chiffres"))
+kt(data.frame(Id = r$figure_id, Chiffre = r$name, Calculé = fmt(r$computed_value, 1), Publié = fmt(r$official_value, 1),
+              Statut = unname(sl[r$status]))[r$status != "reproduced", ],
+   caption = "Chiffres non reproduits à l'identique")
+```
+
+L'évolution des inscrits entre 2020 et 2023 annoncée dans le communiqué
+(+0,2 %) n'est pas retrouvée avec la série actuelle (+1,5 %). La cause est
+inconnue : millésime antérieur ou définition différente. Elle est signalée,
+pas corrigée. Le chiffre « plus de 29 000 diplômés » est une borne
+inférieure : seule son exactitude en tant que borne est vérifiée.
+
+# Limites
+
+- Les données sont des tableaux agrégés. Ni la pondération ni le traitement
+  officiel de la non-réponse de la DREES ne peuvent être reproduits.
+- Les cellules couvertes par le secret statistique (`r fmt(st[["suppressed"]])`
+  dans le tableau national long) restent manquantes. Les indicateurs qui en
+  dépendent ne sont pas calculés.
+- Les anomalies de source sont conservées telles que publiées. Les
+  reconstructions conditionnelles figurent dans une colonne distincte et ne
+  sont pas utilisées par défaut.
+- Les ruptures de série limitent les comparaisons de longue période.
+- Les résultats de simulation (rapport méthodologique) portent sur une
+  population **synthétique** et ne décrivent aucun établissement réel.
+
+# Conclusion
+
+Le pipeline lit les fichiers publics vérifiés par empreinte et les
+harmonise sans perte de statut. Les contrôles qualité classent les écarts.
+Les indicateurs reproduisent `r sum(repro$status == "reproduced")` des
+`r nrow(repro)` chiffres de la DREES, et les écarts restants sont expliqués
+ou documentés. Une base SQLite recalcule les principaux indicateurs de
+manière indépendante, et les résultats concordent avec R. Les prochaines
+étapes sont la validation complète sous Linux (comparaison avec readxl,
+intégration continue) et l'intégration du classeur **Écoles 2025**. Celui-ci
+a été publié par la DREES le 29/10/2026 en même temps que les séries
+longues 1967-2025 utilisées ici, mais n'est pas exploité par ce rapport,
+dont le périmètre détaillé reste l'année 2024.

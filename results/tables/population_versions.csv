@@ -1,0 +1,5 @@
+"version","n_establishments","n_mixed_status","share_mixed","programmes_per_establishment","auxiliary","cor_pearson","cor_log","total_aux","checks_passed","checks_total","run"
+"v1",406,142,0.349753694581281,2.73891625615764,"enrolled_prev",0.985248132084745,0.990575513064822,57749,8,8,"definitive (R = 500, B = 50, M = 10)"
+"v2",450,0,0,2.47111111111111,"enrolled_prev",0.982842473260145,0.990945787537221,57718,8,8,"definitive (R = 500, B = 50, M = 10)"
+"v2",450,0,0,2.47111111111111,"enrolled_prev_mid",0.894181663300892,0.935747912442412,57137,8,8,"definitive (R = 500, B = 50, M = 10)"
+"v2",450,0,0,2.47111111111111,"enrolled_prev_low",0.603211325327422,0.721406183001391,59153,8,8,"definitive (R = 500, B = 50, M = 10)"

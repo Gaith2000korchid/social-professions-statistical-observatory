@@ -1,0 +1,17 @@
+{
+  "publisher": "DREES (Direction de la recherche, des etudes, de l'evaluation et des statistiques)",
+  "survey": "Enquete annuelle sur les ecoles de formation aux professions sociales (enquete Ecoles)",
+  "dataset_id": "492_la-formation-aux-professions-sociales",
+  "dataset_page": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/492_la-formation-aux-professions-sociales/information/",
+  "attachment_id": "la_formation_aux_professions_sociales_donnees_ecoles_2024_xlsx",
+  "attachment_title": "La formation aux professions sociales - donnees Ecoles 2024.xlsx",
+  "release_note": "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/baisse-du-nombre-dinscrits-en-premiere-annee",
+  "release_date": "2025-10-31",
+  "reference_year": 2024,
+  "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/492_la-formation-aux-professions-sociales/attachments/la_formation_aux_professions_sociales_donnees_ecoles_2024_xlsx",
+  "local_file": "formation_professions_sociales_ecoles_2024.xlsx",
+  "downloaded_at_utc": "2026-12-16T10:45:18Z",
+  "size_bytes": 220267,
+  "sha256": "398d5377b53875e8f6713c135ce96bb99c5186362a0206c40ed015d80c0bba2f",
+  "r_version": "R version 4.6.2 (2026-10-29 ucrt)"
+}

@@ -1,0 +1,662 @@
+"indicator","dimension","group","category","value","unit","numerator","denominator","source_cells","computation","note"
+"enrolled_total","diploma","ALL",,57190,"count",,,"TOTAL!F12","extracted",
+"enrolled_total","diploma","DEAES",,9297,"count",,,"DEAES!F12","extracted",
+"enrolled_total","diploma","DEAF",,4678,"count",,,"DEAF!F12","extracted",
+"enrolled_total","diploma","DETISF",,1085,"count",,,"DETISF!F12","extracted",
+"enrolled_total","diploma","DEME",,6300,"count",,,"DEME!F12","extracted",
+"enrolled_total","diploma","DEETS",,374,"count",,,"DEETS!F12","extracted",
+"enrolled_total","diploma","DEES",,15503,"count",,,"DEES!F12","extracted",
+"enrolled_total","diploma","DEEJE",,6489,"count",,,"DEEJE!F12","extracted",
+"enrolled_total","diploma","DECESF",,1621,"count",,,"DECESF!F12","extracted",
+"enrolled_total","diploma","DEASS",,6646,"count",,,"DEASS!F12","extracted",
+"enrolled_total","diploma","DPF",,51,"count",,,"DPF!F12","extracted",
+"enrolled_total","diploma","MJPM",,903,"count",,,"MJPM!F12","extracted",
+"enrolled_total","diploma","DEMF",,307,"count",,,"DEMF!F12","extracted",
+"enrolled_total","diploma","CAFERUIS",,2726,"count",,,"CAFERUIS!F12","extracted",
+"enrolled_total","diploma","CAFDES",,865,"count",,,"CAFDES!F12","extracted",
+"enrolled_total","diploma","DEIS",,345,"count",,,"DEIS!F12","extracted",
+"enrolled_year1","diploma","ALL",,28949,"count",,,"TOTAL!F9","extracted",
+"enrolled_year1","diploma","DEAES",,7728,"count",,,"DEAES!F9","extracted",
+"enrolled_year1","diploma","DEAF",,2215,"count",,,"DEAF!F9","extracted",
+"enrolled_year1","diploma","DETISF",,586,"count",,,"DETISF!F9","extracted",
+"enrolled_year1","diploma","DEME",,3344,"count",,,"DEME!F9","extracted",
+"enrolled_year1","diploma","DEETS",,117,"count",,,"DEETS!F9","extracted",
+"enrolled_year1","diploma","DEES",,5543,"count",,,"DEES!F9","extracted",
+"enrolled_year1","diploma","DEEJE",,2428,"count",,,"DEEJE!F9","extracted",
+"enrolled_year1","diploma","DECESF",,1621,"count",,,"DECESF!F9","extracted",
+"enrolled_year1","diploma","DEASS",,2376,"count",,,"DEASS!F9","extracted",
+"enrolled_year1","diploma","DPF",,51,"count",,,"DPF!F9","extracted",
+"enrolled_year1","diploma","MJPM",,903,"count",,,"MJPM!F9","extracted",
+"enrolled_year1","diploma","DEMF",,120,"count",,,"DEMF!F9","extracted",
+"enrolled_year1","diploma","CAFERUIS",,1510,"count",,,"CAFERUIS!F9","extracted",
+"enrolled_year1","diploma","CAFDES",,288,"count",,,"CAFDES!F9","extracted",
+"enrolled_year1","diploma","DEIS",,119,"count",,,"DEIS!F9","extracted",
+"share_women_enrolled","diploma","ALL",,82.5808707816052,"percent",47228,57190,"TOTAL!D12 / TOTAL!F12","recomputed",
+"share_women_enrolled","diploma","DEAES",,84.919866623642,"percent",7895,9297,"DEAES!D12 / DEAES!F12","recomputed",
+"share_women_enrolled","diploma","DEAF",,76.5711842667807,"percent",3582,4678,"DEAF!D12 / DEAF!F12","recomputed",
+"share_women_enrolled","diploma","DETISF",,89.4009216589862,"percent",970,1085,"DETISF!D12 / DETISF!F12","recomputed",
+"share_women_enrolled","diploma","DEME",,72.2857142857143,"percent",4554,6300,"DEME!D12 / DEME!F12","recomputed",
+"share_women_enrolled","diploma","DEETS",,58.8235294117647,"percent",220,374,"DEETS!D12 / DEETS!F12","recomputed",
+"share_women_enrolled","diploma","DEES",,78.6428433206476,"percent",12192,15503,"DEES!D12 / DEES!F12","recomputed",
+"share_women_enrolled","diploma","DEEJE",,96.609647095084,"percent",6269,6489,"DEEJE!D12 / DEEJE!F12","recomputed",
+"share_women_enrolled","diploma","DECESF",,93.8309685379395,"percent",1521,1621,"DECESF!D12 / DECESF!F12","recomputed",
+"share_women_enrolled","diploma","DEASS",,92.5820042130605,"percent",6153,6646,"DEASS!D12 / DEASS!F12","recomputed",
+"share_women_enrolled","diploma","DPF",,,"percent",,51,"DPF!D12 / DPF!F12","recomputed","not computable: component suppressed or not applicable"
+"share_women_enrolled","diploma","MJPM",,86.9324473975637,"percent",785,903,"MJPM!D12 / MJPM!F12","recomputed",
+"share_women_enrolled","diploma","DEMF",,87.6221498371335,"percent",269,307,"DEMF!D12 / DEMF!F12","recomputed",
+"share_women_enrolled","diploma","CAFERUIS",,71.5333822450477,"percent",1950,2726,"CAFERUIS!D12 / CAFERUIS!F12","recomputed",
+"share_women_enrolled","diploma","CAFDES",,65.3179190751445,"percent",565,865,"CAFDES!D12 / CAFDES!F12","recomputed",
+"share_women_enrolled","diploma","DEIS",,73.0434782608696,"percent",252,345,"DEIS!D12 / DEIS!F12","recomputed",
+"share_year1_in_enrolled","diploma","ALL",,50.6189893337996,"percent",28949,57190,"TOTAL!F9 / TOTAL!F12","recomputed",
+"share_year1_in_enrolled","diploma","DEAES",,83.1235882542756,"percent",7728,9297,"DEAES!F9 / DEAES!F12","recomputed",
+"share_year1_in_enrolled","diploma","DEAF",,47.3492945703292,"percent",2215,4678,"DEAF!F9 / DEAF!F12","recomputed",
+"share_year1_in_enrolled","diploma","DETISF",,54.0092165898618,"percent",586,1085,"DETISF!F9 / DETISF!F12","recomputed",
+"share_year1_in_enrolled","diploma","DEME",,53.0793650793651,"percent",3344,6300,"DEME!F9 / DEME!F12","recomputed",
+"share_year1_in_enrolled","diploma","DEETS",,31.283422459893,"percent",117,374,"DEETS!F9 / DEETS!F12","recomputed",
+"share_year1_in_enrolled","diploma","DEES",,35.7543701219119,"percent",5543,15503,"DEES!F9 / DEES!F12","recomputed",
+"share_year1_in_enrolled","diploma","DEEJE",,37.4171675142549,"percent",2428,6489,"DEEJE!F9 / DEEJE!F12","recomputed",
+"share_year1_in_enrolled","diploma","DECESF",,100,"percent",1621,1621,"DECESF!F9 / DECESF!F12","recomputed",
+"share_year1_in_enrolled","diploma","DEASS",,35.7508275654529,"percent",2376,6646,"DEASS!F9 / DEASS!F12","recomputed",
+"share_year1_in_enrolled","diploma","DPF",,100,"percent",51,51,"DPF!F9 / DPF!F12","recomputed",
+"share_year1_in_enrolled","diploma","MJPM",,100,"percent",903,903,"MJPM!F9 / MJPM!F12","recomputed",
+"share_year1_in_enrolled","diploma","DEMF",,39.0879478827362,"percent",120,307,"DEMF!F9 / DEMF!F12","recomputed",
+"share_year1_in_enrolled","diploma","CAFERUIS",,55.3925165077036,"percent",1510,2726,"CAFERUIS!F9 / CAFERUIS!F12","recomputed",
+"share_year1_in_enrolled","diploma","CAFDES",,33.2947976878613,"percent",288,865,"CAFDES!F9 / CAFDES!F12","recomputed",
+"share_year1_in_enrolled","diploma","DEIS",,34.4927536231884,"percent",119,345,"DEIS!F9 / DEIS!F12","recomputed",
+"share_of_total_enrolment","diploma","ALL",,100,"percent",57190,57190,"TOTAL!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DEAES",,16.2563385207204,"percent",9297,57190,"DEAES!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DEAF",,8.1797517048435,"percent",4678,57190,"DEAF!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DETISF",,1.89718482252142,"percent",1085,57190,"DETISF!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DEME",,11.015911872705,"percent",6300,57190,"DEME!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DEETS",,0.653960482601853,"percent",374,57190,"DEETS!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DEES",,27.1078859940549,"percent",15503,57190,"DEES!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DEEJE",,11.3463892288862,"percent",6489,57190,"DEEJE!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DECESF",,2.8344116104214,"percent",1621,57190,"DECESF!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DEASS",,11.6209127469837,"percent",6646,57190,"DEASS!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DPF",,0.0891764294457073,"percent",51,57190,"DPF!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","MJPM",,1.57894736842105,"percent",903,57190,"MJPM!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DEMF",,0.536807134114356,"percent",307,57190,"DEMF!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","CAFERUIS",,4.76656758174506,"percent",2726,57190,"CAFERUIS!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","CAFDES",,1.5125021856968,"percent",865,57190,"CAFDES!F12 / TOTAL!F12","recomputed",
+"share_of_total_enrolment","diploma","DEIS",,0.603252316838608,"percent",345,57190,"DEIS!F12 / TOTAL!F12","recomputed",
+"programmes_total","diploma","ALL",,1112,"count",,,"TOTAL!D82","extracted",
+"programmes_total","diploma","DEAES",,339,"count",,,"DEAES!D80","extracted",
+"programmes_total","diploma","DEAF",,97,"count",,,"DEAF!D80","extracted",
+"programmes_total","diploma","DETISF",,62,"count",,,"DETISF!D80","extracted",
+"programmes_total","diploma","DEME",,102,"count",,,"DEME!D80","extracted",
+"programmes_total","diploma","DEETS",,20,"count",,,"DEETS!D82","extracted",
+"programmes_total","diploma","DEES",,93,"count",,,"DEES!D82","extracted",
+"programmes_total","diploma","DEEJE",,60,"count",,,"DEEJE!D82","extracted",
+"programmes_total","diploma","DECESF",,90,"count",,,"DECESF!D80","extracted",
+"programmes_total","diploma","DEASS",,75,"count",,,"DEASS!D82","extracted",
+"programmes_total","diploma","DPF",,5,"count",,,"DPF!D80","extracted",
+"programmes_total","diploma","MJPM",,32,"count",,,"MJPM!D80","extracted",
+"programmes_total","diploma","DEMF",,17,"count",,,"DEMF!D80","extracted",
+"programmes_total","diploma","CAFERUIS",,67,"count",,,"CAFERUIS!D80","extracted",
+"programmes_total","diploma","CAFDES",,25,"count",,,"CAFDES!D80","extracted",
+"programmes_total","diploma","DEIS",,28,"count",,,"DEIS!D80","extracted",
+"share_programmes_by_legal_status","diploma","ALL","public",16.3669064748201,"percent",182,1112,"TOTAL!D78 / TOTAL!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEAES","public",31.5634218289086,"percent",107,339,"DEAES!D76 / DEAES!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEAF","public",3.09278350515464,"percent",3,97,"DEAF!D76 / DEAF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DETISF","public",3.2258064516129,"percent",2,62,"DETISF!D76 / DETISF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEME","public",9.80392156862745,"percent",10,102,"DEME!D76 / DEME!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEETS","public",5,"percent",1,20,"DEETS!D78 / DEETS!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEES","public",3.2258064516129,"percent",3,93,"DEES!D78 / DEES!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEEJE","public",0,"percent",0,60,"DEEJE!D78 / DEEJE!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DECESF","public",46.6666666666667,"percent",42,90,"DECESF!D76 / DECESF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEASS","public",5.33333333333333,"percent",4,75,"DEASS!D78 / DEASS!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DPF","public",0,"percent",0,5,"DPF!D76 / DPF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","MJPM","public",9.375,"percent",3,32,"MJPM!D76 / MJPM!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEMF","public",11.7647058823529,"percent",2,17,"DEMF!D76 / DEMF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","CAFERUIS","public",1.49253731343284,"percent",1,67,"CAFERUIS!D76 / CAFERUIS!D80","recomputed",
+"share_programmes_by_legal_status","diploma","CAFDES","public",0,"percent",0,25,"CAFDES!D76 / CAFDES!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEIS","public",14.2857142857143,"percent",4,28,"DEIS!D76 / DEIS!D80","recomputed",
+"share_programmes_by_legal_status","diploma","ALL","private_nonprofit",80.7553956834532,"percent",898,1112,"TOTAL!D79 / TOTAL!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEAES","private_nonprofit",63.716814159292,"percent",216,339,"DEAES!D77 / DEAES!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEAF","private_nonprofit",94.8453608247423,"percent",92,97,"DEAF!D77 / DEAF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DETISF","private_nonprofit",93.5483870967742,"percent",58,62,"DETISF!D77 / DETISF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEME","private_nonprofit",89.2156862745098,"percent",91,102,"DEME!D77 / DEME!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEETS","private_nonprofit",95,"percent",19,20,"DEETS!D79 / DEETS!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEES","private_nonprofit",95.6989247311828,"percent",89,93,"DEES!D79 / DEES!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEEJE","private_nonprofit",98.3333333333333,"percent",59,60,"DEEJE!D79 / DEEJE!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DECESF","private_nonprofit",51.1111111111111,"percent",46,90,"DECESF!D77 / DECESF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEASS","private_nonprofit",93.3333333333333,"percent",70,75,"DEASS!D79 / DEASS!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DPF","private_nonprofit",80,"percent",4,5,"DPF!D77 / DPF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","MJPM","private_nonprofit",78.125,"percent",25,32,"MJPM!D77 / MJPM!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEMF","private_nonprofit",88.2352941176471,"percent",15,17,"DEMF!D77 / DEMF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","CAFERUIS","private_nonprofit",97.0149253731343,"percent",65,67,"CAFERUIS!D77 / CAFERUIS!D80","recomputed",
+"share_programmes_by_legal_status","diploma","CAFDES","private_nonprofit",100,"percent",25,25,"CAFDES!D77 / CAFDES!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEIS","private_nonprofit",85.7142857142857,"percent",24,28,"DEIS!D77 / DEIS!D80","recomputed",
+"share_programmes_by_legal_status","diploma","ALL","private_other",2.87769784172662,"percent",32,1112,"TOTAL!D80 / TOTAL!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEAES","private_other",4.71976401179941,"percent",16,339,"DEAES!D78 / DEAES!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEAF","private_other",2.06185567010309,"percent",2,97,"DEAF!D78 / DEAF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DETISF","private_other",3.2258064516129,"percent",2,62,"DETISF!D78 / DETISF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEME","private_other",0.980392156862745,"percent",1,102,"DEME!D78 / DEME!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEETS","private_other",0,"percent",0,20,"DEETS!D80 / DEETS!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEES","private_other",1.0752688172043,"percent",1,93,"DEES!D80 / DEES!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEEJE","private_other",1.66666666666667,"percent",1,60,"DEEJE!D80 / DEEJE!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DECESF","private_other",2.22222222222222,"percent",2,90,"DECESF!D78 / DECESF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEASS","private_other",1.33333333333333,"percent",1,75,"DEASS!D80 / DEASS!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DPF","private_other",20,"percent",1,5,"DPF!D78 / DPF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","MJPM","private_other",12.5,"percent",4,32,"MJPM!D78 / MJPM!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEMF","private_other",0,"percent",0,17,"DEMF!D78 / DEMF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","CAFERUIS","private_other",1.49253731343284,"percent",1,67,"CAFERUIS!D78 / CAFERUIS!D80","recomputed",
+"share_programmes_by_legal_status","diploma","CAFDES","private_other",0,"percent",0,25,"CAFDES!D78 / CAFDES!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEIS","private_other",0,"percent",0,28,"DEIS!D78 / DEIS!D80","recomputed",
+"share_programmes_by_legal_status","diploma","ALL","undefined",0,"percent",0,1112,"TOTAL!D81 / TOTAL!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEAES","undefined",0,"percent",0,339,"DEAES!D79 / DEAES!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEAF","undefined",0,"percent",0,97,"DEAF!D79 / DEAF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DETISF","undefined",0,"percent",0,62,"DETISF!D79 / DETISF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEME","undefined",0,"percent",0,102,"DEME!D79 / DEME!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEETS","undefined",0,"percent",0,20,"DEETS!D81 / DEETS!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEES","undefined",0,"percent",0,93,"DEES!D81 / DEES!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DEEJE","undefined",0,"percent",0,60,"DEEJE!D81 / DEEJE!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DECESF","undefined",0,"percent",0,90,"DECESF!D79 / DECESF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEASS","undefined",0,"percent",0,75,"DEASS!D81 / DEASS!D82","recomputed",
+"share_programmes_by_legal_status","diploma","DPF","undefined",0,"percent",0,5,"DPF!D79 / DPF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","MJPM","undefined",0,"percent",0,32,"MJPM!D79 / MJPM!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEMF","undefined",0,"percent",0,17,"DEMF!D79 / DEMF!D80","recomputed",
+"share_programmes_by_legal_status","diploma","CAFERUIS","undefined",0,"percent",0,67,"CAFERUIS!D79 / CAFERUIS!D80","recomputed",
+"share_programmes_by_legal_status","diploma","CAFDES","undefined",0,"percent",0,25,"CAFDES!D79 / CAFDES!D80","recomputed",
+"share_programmes_by_legal_status","diploma","DEIS","undefined",0,"percent",0,28,"DEIS!D79 / DEIS!D80","recomputed",
+"graduates_standard","diploma","ALL",,20338,"count",,,"TOTAL!F64","extracted",
+"graduates_standard","diploma","DEAES",,5336,"count",,,"DEAES!F64","extracted",
+"graduates_standard","diploma","DEAF",,1312,"count",,,"DEAF!F64","extracted",
+"graduates_standard","diploma","DETISF",,368,"count",,,"DETISF!F64","extracted",
+"graduates_standard","diploma","DEME",,2359,"count",,,"DEME!F64","extracted",
+"graduates_standard","diploma","DEETS",,90,"count",,,"DEETS!F64","extracted",
+"graduates_standard","diploma","DEES",,3886,"count",,,"DEES!F64","extracted",
+"graduates_standard","diploma","DEEJE",,1800,"count",,,"DEEJE!F64","extracted",
+"graduates_standard","diploma","DECESF",,1361,"count",,,"DECESF!F64","extracted",
+"graduates_standard","diploma","DEASS",,1804,"count",,,"DEASS!F64","extracted",
+"graduates_standard","diploma","DPF",,22,"count",,,"DPF!F64","extracted",
+"graduates_standard","diploma","MJPM",,580,"count",,,"MJPM!F64","extracted",
+"graduates_standard","diploma","DEMF",,92,"count",,,"DEMF!F64","extracted",
+"graduates_standard","diploma","CAFERUIS",,1025,"count",,,"CAFERUIS!F64","extracted",
+"graduates_standard","diploma","CAFDES",,161,"count",,,"CAFDES!F64","extracted",
+"graduates_standard","diploma","DEIS",,142,"count",,,"DEIS!F64","extracted",
+"candidates_exam_standard","diploma","ALL",,22921,"count",,,"TOTAL!F63","extracted",
+"candidates_exam_standard","diploma","DEAES",,6052,"count",,,"DEAES!F63","extracted",
+"candidates_exam_standard","diploma","DEAF",,1484,"count",,,"DEAF!F63","extracted",
+"candidates_exam_standard","diploma","DETISF",,431,"count",,,"DETISF!F63","extracted",
+"candidates_exam_standard","diploma","DEME",,2681,"count",,,"DEME!F63","extracted",
+"candidates_exam_standard","diploma","DEETS",,95,"count",,,"DEETS!F63","extracted",
+"candidates_exam_standard","diploma","DEES",,4240,"count",,,"DEES!F63","extracted",
+"candidates_exam_standard","diploma","DEEJE",,1940,"count",,,"DEEJE!F63","extracted",
+"candidates_exam_standard","diploma","DECESF",,1599,"count",,,"DECESF!F63","extracted",
+"candidates_exam_standard","diploma","DEASS",,1998,"count",,,"DEASS!F63","extracted",
+"candidates_exam_standard","diploma","DPF",,23,"count",,,"DPF!F63","extracted",
+"candidates_exam_standard","diploma","MJPM",,638,"count",,,"MJPM!F63","extracted",
+"candidates_exam_standard","diploma","DEMF",,106,"count",,,"DEMF!F63","extracted",
+"candidates_exam_standard","diploma","CAFERUIS",,1267,"count",,,"CAFERUIS!F63","extracted",
+"candidates_exam_standard","diploma","CAFDES",,211,"count",,,"CAFDES!F63","extracted",
+"candidates_exam_standard","diploma","DEIS",,156,"count",,,"DEIS!F63","extracted",
+"success_rate","diploma","ALL",,88.7308581650015,"percent",20338,22921,"TOTAL!F64 / TOTAL!F63","recomputed",
+"success_rate","diploma","DEAES",,88.1692002643754,"percent",5336,6052,"DEAES!F64 / DEAES!F63","recomputed",
+"success_rate","diploma","DEAF",,88.4097035040431,"percent",1312,1484,"DEAF!F64 / DEAF!F63","recomputed",
+"success_rate","diploma","DETISF",,85.3828306264501,"percent",368,431,"DETISF!F64 / DETISF!F63","recomputed",
+"success_rate","diploma","DEME",,87.9895561357702,"percent",2359,2681,"DEME!F64 / DEME!F63","recomputed",
+"success_rate","diploma","DEETS",,94.7368421052632,"percent",90,95,"DEETS!F64 / DEETS!F63","recomputed",
+"success_rate","diploma","DEES",,91.6509433962264,"percent",3886,4240,"DEES!F64 / DEES!F63","recomputed",
+"success_rate","diploma","DEEJE",,92.7835051546392,"percent",1800,1940,"DEEJE!F64 / DEEJE!F63","recomputed",
+"success_rate","diploma","DECESF",,85.1156973108193,"percent",1361,1599,"DECESF!F64 / DECESF!F63","recomputed",
+"success_rate","diploma","DEASS",,90.2902902902903,"percent",1804,1998,"DEASS!F64 / DEASS!F63","recomputed",
+"success_rate","diploma","DPF",,95.6521739130435,"percent",22,23,"DPF!F64 / DPF!F63","recomputed",
+"success_rate","diploma","MJPM",,90.9090909090909,"percent",580,638,"MJPM!F64 / MJPM!F63","recomputed",
+"success_rate","diploma","DEMF",,86.7924528301887,"percent",92,106,"DEMF!F64 / DEMF!F63","recomputed",
+"success_rate","diploma","CAFERUIS",,80.8997632202052,"percent",1025,1267,"CAFERUIS!F64 / CAFERUIS!F63","recomputed",
+"success_rate","diploma","CAFDES",,76.303317535545,"percent",161,211,"CAFDES!F64 / CAFDES!F63","recomputed",
+"success_rate","diploma","DEIS",,91.025641025641,"percent",142,156,"DEIS!F64 / DEIS!F63","recomputed",
+"share_women_graduates","diploma","ALL",,85.0821123020946,"percent",17304,20338,"TOTAL!D64 / TOTAL!F64","recomputed",
+"share_women_graduates","diploma","DEAES",,87.0127436281859,"percent",4643,5336,"DEAES!D64 / DEAES!F64","recomputed",
+"share_women_graduates","diploma","DEAF",,79.4969512195122,"percent",1043,1312,"DEAF!D64 / DEAF!F64","recomputed",
+"share_women_graduates","diploma","DETISF",,94.2934782608696,"percent",347,368,"DETISF!D64 / DETISF!F64","recomputed",
+"share_women_graduates","diploma","DEME",,75.3285290377278,"percent",1777,2359,"DEME!D64 / DEME!F64","recomputed",
+"share_women_graduates","diploma","DEETS",,56.6666666666667,"percent",51,90,"DEETS!D64 / DEETS!F64","recomputed",
+"share_women_graduates","diploma","DEES",,80.7771487390633,"percent",3139,3886,"DEES!D64 / DEES!F64","recomputed",
+"share_women_graduates","diploma","DEEJE",,97.5,"percent",1755,1800,"DEEJE!D64 / DEEJE!F64","recomputed",
+"share_women_graduates","diploma","DECESF",,94.8567229977957,"percent",1291,1361,"DECESF!D64 / DECESF!F64","recomputed",
+"share_women_graduates","diploma","DEASS",,94.0133037694013,"percent",1696,1804,"DEASS!D64 / DEASS!F64","recomputed",
+"share_women_graduates","diploma","DPF",,,"percent",,22,"DPF!D64 / DPF!F64","recomputed","not computable: component suppressed or not applicable"
+"share_women_graduates","diploma","MJPM",,85.3448275862069,"percent",495,580,"MJPM!D64 / MJPM!F64","recomputed",
+"share_women_graduates","diploma","DEMF",,91.304347826087,"percent",84,92,"DEMF!D64 / DEMF!F64","recomputed",
+"share_women_graduates","diploma","CAFERUIS",,72.0975609756098,"percent",739,1025,"CAFERUIS!D64 / CAFERUIS!F64","recomputed",
+"share_women_graduates","diploma","CAFDES",,75.1552795031056,"percent",121,161,"CAFDES!D64 / CAFDES!F64","recomputed",
+"share_women_graduates","diploma","DEIS",,71.830985915493,"percent",102,142,"DEIS!D64 / DEIS!F64","recomputed",
+"interruptions_all","diploma","ALL",,5615,"count",,,"TOTAL!F37","extracted",
+"interruptions_all","diploma","DEAES",,1501,"count",,,"DEAES!F37","extracted",
+"interruptions_all","diploma","DEAF",,311,"count",,,"DEAF!F37","extracted",
+"interruptions_all","diploma","DETISF",,125,"count",,,"DETISF!F37","extracted",
+"interruptions_all","diploma","DEME",,782,"count",,,"DEME!F37","extracted",
+"interruptions_all","diploma","DEETS",,42,"count",,,"DEETS!F37","extracted",
+"interruptions_all","diploma","DEES",,1137,"count",,,"DEES!F37","extracted",
+"interruptions_all","diploma","DEEJE",,576,"count",,,"DEEJE!F37","extracted",
+"interruptions_all","diploma","DECESF",,169,"count",,,"DECESF!F37","extracted",
+"interruptions_all","diploma","DEASS",,654,"count",,,"DEASS!F37","extracted",
+"interruptions_all","diploma","DPF",,,"count",,,"DPF!F37","extracted","published code: suppressed"
+"interruptions_all","diploma","MJPM",,56,"count",,,"MJPM!F37","extracted",
+"interruptions_all","diploma","DEMF",,15,"count",,,"DEMF!F37","extracted",
+"interruptions_all","diploma","CAFERUIS",,128,"count",,,"CAFERUIS!F37","extracted",
+"interruptions_all","diploma","CAFDES",,77,"count",,,"CAFDES!F37","extracted",
+"interruptions_all","diploma","DEIS",,39,"count",,,"DEIS!F37","extracted",
+"interruptions_definitive","diploma","ALL",,4230,"count",,,"TOTAL!F46","extracted",
+"interruptions_definitive","diploma","DEAES",,1293,"count",,,"DEAES!F46","extracted",
+"interruptions_definitive","diploma","DEAF",,267,"count",,,"DEAF!F46","extracted",
+"interruptions_definitive","diploma","DETISF",,96,"count",,,"DETISF!F46","extracted",
+"interruptions_definitive","diploma","DEME",,568,"count",,,"DEME!F46","extracted",
+"interruptions_definitive","diploma","DEETS",,23,"count",,,"DEETS!F46","extracted",
+"interruptions_definitive","diploma","DEES",,851,"count",,,"DEES!F46","extracted",
+"interruptions_definitive","diploma","DEEJE",,423,"count",,,"DEEJE!F46","extracted",
+"interruptions_definitive","diploma","DECESF",,128,"count",,,"DECESF!F46","extracted",
+"interruptions_definitive","diploma","DEASS",,424,"count",,,"DEASS!F46","extracted",
+"interruptions_definitive","diploma","DPF",,,"count",,,"DPF!F46","extracted","published code: suppressed"
+"interruptions_definitive","diploma","MJPM",,40,"count",,,"MJPM!F46","extracted",
+"interruptions_definitive","diploma","DEMF",,11,"count",,,"DEMF!F46","extracted",
+"interruptions_definitive","diploma","CAFERUIS",,58,"count",,,"CAFERUIS!F46","extracted",
+"interruptions_definitive","diploma","CAFDES",,31,"count",,,"CAFDES!F46","extracted",
+"interruptions_definitive","diploma","DEIS",,15,"count",,,"DEIS!F46","extracted",
+"interruption_rate_all","diploma","ALL",,9.83018207282913,"percent",,,"TOTAL!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DEAES",,15.7610122328976,"percent",,,"DEAES!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DEAF",,6.60928700456912,"percent",,,"DEAF!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DETISF",,11.6658889407373,"percent",,,"DETISF!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DEME",,12.3324396782842,"percent",,,"DEME!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DEETS",,11.0671936758893,"percent",,,"DEETS!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DEES",,7.43744889615699,"percent",,,"DEES!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DEEJE",,8.8526857757627,"percent",,,"DEEJE!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DECESF",,10.0505501040737,"percent",,,"DECESF!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DEASS",,9.71407352395098,"percent",,,"DEASS!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DPF",,,"percent",,,"DPF!G37","extracted","published code: suppressed"
+"interruption_rate_all","diploma","MJPM",,5.8,"percent",,,"MJPM!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DEMF",,5.05902192242833,"percent",,,"DEMF!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","CAFERUIS",,4.67153284671533,"percent",,,"CAFERUIS!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","CAFDES",,9.77157360406091,"percent",,,"CAFDES!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_all","diploma","DEIS",,10.6412005457026,"percent",,,"DEIS!G37","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","ALL",,7.40546218487395,"percent",,,"TOTAL!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DEAES",,13.5769412505906,"percent",,,"DEAES!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DEAF",,5.67421102964616,"percent",,,"DEAF!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DETISF",,8.95940270648623,"percent",,,"DETISF!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DEME",,8.95757766913736,"percent",,,"DEME!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DEETS",,6.06060606060606,"percent",,,"DEETS!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DEES",,5.56663941128373,"percent",,,"DEES!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DEEJE",,6.50119111657573,"percent",,,"DEEJE!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DECESF",,7.61225096639905,"percent",,,"DECESF!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DEASS",,6.29780913479391,"percent",,,"DEASS!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DPF",,,"percent",,,"DPF!G46","extracted","published code: suppressed"
+"interruption_rate_definitive","diploma","MJPM",,4.2,"percent",,,"MJPM!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DEMF",,3.70994940978078,"percent",,,"DEMF!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","CAFERUIS",,2.11678832116788,"percent",,,"CAFERUIS!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","CAFDES",,3.93401015228426,"percent",,,"CAFDES!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"interruption_rate_definitive","diploma","DEIS",,4.09276944065484,"percent",,,"DEIS!G46","extracted","published rate (denominator: DREES enrolment proxy)"
+"share_interruption_reason","diploma","ALL","personal",35.1063829787234,"percent",1485,4230,"TOTAL!F54 / TOTAL!F60","recomputed",
+"share_interruption_reason","diploma","DEAES","personal",48.569218870843,"percent",628,1293,"DEAES!F54 / DEAES!F60","recomputed",
+"share_interruption_reason","diploma","DEAF","personal",19.8501872659176,"percent",53,267,"DEAF!F54 / DEAF!F60","recomputed",
+"share_interruption_reason","diploma","DETISF","personal",38.5416666666667,"percent",37,96,"DETISF!F54 / DETISF!F60","recomputed",
+"share_interruption_reason","diploma","DEME","personal",35.387323943662,"percent",201,568,"DEME!F54 / DEME!F60","recomputed",
+"share_interruption_reason","diploma","DEETS","personal",30.4347826086957,"percent",7,23,"DEETS!F54 / DEETS!F60","recomputed",
+"share_interruption_reason","diploma","DEES","personal",33.0199764982374,"percent",281,851,"DEES!F54 / DEES!F60","recomputed",
+"share_interruption_reason","diploma","DEEJE","personal",17.4940898345154,"percent",74,423,"DEEJE!F54 / DEEJE!F60","recomputed",
+"share_interruption_reason","diploma","DECESF","personal",25.78125,"percent",33,128,"DECESF!F54 / DECESF!F60","recomputed",
+"share_interruption_reason","diploma","DEASS","personal",25,"percent",106,424,"DEASS!F54 / DEASS!F60","recomputed",
+"share_interruption_reason","diploma","DPF","personal",,"percent",,,"DPF!F54 / DPF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","MJPM","personal",30,"percent",12,40,"MJPM!F54 / MJPM!F60","recomputed",
+"share_interruption_reason","diploma","DEMF","personal",81.8181818181818,"percent",9,11,"DEMF!F54 / DEMF!F60","recomputed",
+"share_interruption_reason","diploma","CAFERUIS","personal",46.551724137931,"percent",27,58,"CAFERUIS!F54 / CAFERUIS!F60","recomputed",
+"share_interruption_reason","diploma","CAFDES","personal",45.1612903225806,"percent",14,31,"CAFDES!F54 / CAFDES!F60","recomputed",
+"share_interruption_reason","diploma","DEIS","personal",,"percent",,15,"DEIS!F54 / DEIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","ALL","transfer_reorientation",12.1985815602837,"percent",516,4230,"TOTAL!F52 / TOTAL!F60","recomputed",
+"share_interruption_reason","diploma","DEAES","transfer_reorientation",6.10982211910286,"percent",79,1293,"DEAES!F52 / DEAES!F60","recomputed",
+"share_interruption_reason","diploma","DEAF","transfer_reorientation",,"percent",,267,"DEAF!F52 / DEAF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DETISF","transfer_reorientation",12.5,"percent",12,96,"DETISF!F52 / DETISF!F60","recomputed",
+"share_interruption_reason","diploma","DEME","transfer_reorientation",7.92253521126761,"percent",45,568,"DEME!F52 / DEME!F60","recomputed",
+"share_interruption_reason","diploma","DEETS","transfer_reorientation",21.7391304347826,"percent",5,23,"DEETS!F52 / DEETS!F60","recomputed",
+"share_interruption_reason","diploma","DEES","transfer_reorientation",15.9811985898942,"percent",136,851,"DEES!F52 / DEES!F60","recomputed",
+"share_interruption_reason","diploma","DEEJE","transfer_reorientation",25.7683215130024,"percent",109,423,"DEEJE!F52 / DEEJE!F60","recomputed",
+"share_interruption_reason","diploma","DECESF","transfer_reorientation",13.28125,"percent",17,128,"DECESF!F52 / DECESF!F60","recomputed",
+"share_interruption_reason","diploma","DEASS","transfer_reorientation",21.9339622641509,"percent",93,424,"DEASS!F52 / DEASS!F60","recomputed",
+"share_interruption_reason","diploma","DPF","transfer_reorientation",,"percent",,,"DPF!F52 / DPF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","MJPM","transfer_reorientation",17.5,"percent",7,40,"MJPM!F52 / MJPM!F60","recomputed",
+"share_interruption_reason","diploma","DEMF","transfer_reorientation",,"percent",,11,"DEMF!F52 / DEMF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFERUIS","transfer_reorientation",,"percent",,58,"CAFERUIS!F52 / CAFERUIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFDES","transfer_reorientation",16.1290322580645,"percent",5,31,"CAFDES!F52 / CAFDES!F60","recomputed",
+"share_interruption_reason","diploma","DEIS","transfer_reorientation",,"percent",,15,"DEIS!F52 / DEIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","ALL","academic",4.11347517730496,"percent",174,4230,"TOTAL!F56 / TOTAL!F60","recomputed",
+"share_interruption_reason","diploma","DEAES","academic",1.46945088940449,"percent",19,1293,"DEAES!F56 / DEAES!F60","recomputed",
+"share_interruption_reason","diploma","DEAF","academic",,"percent",,267,"DEAF!F56 / DEAF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DETISF","academic",,"percent",,96,"DETISF!F56 / DETISF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEME","academic",5.1056338028169,"percent",29,568,"DEME!F56 / DEME!F60","recomputed",
+"share_interruption_reason","diploma","DEETS","academic",,"percent",,23,"DEETS!F56 / DEETS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEES","academic",6.22796709753232,"percent",53,851,"DEES!F56 / DEES!F60","recomputed",
+"share_interruption_reason","diploma","DEEJE","academic",6.14657210401891,"percent",26,423,"DEEJE!F56 / DEEJE!F60","recomputed",
+"share_interruption_reason","diploma","DECESF","academic",11.71875,"percent",15,128,"DECESF!F56 / DECESF!F60","recomputed",
+"share_interruption_reason","diploma","DEASS","academic",4.95283018867925,"percent",21,424,"DEASS!F56 / DEASS!F60","recomputed",
+"share_interruption_reason","diploma","DPF","academic",,"percent",,,"DPF!F56 / DPF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","MJPM","academic",,"percent",,40,"MJPM!F56 / MJPM!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEMF","academic",,"percent",,11,"DEMF!F56 / DEMF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFERUIS","academic",,"percent",,58,"CAFERUIS!F56 / CAFERUIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFDES","academic",,"percent",,31,"CAFDES!F56 / CAFDES!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEIS","academic",,"percent",,15,"DEIS!F56 / DEIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","ALL","exclusion",3.47517730496454,"percent",147,4230,"TOTAL!F51 / TOTAL!F60","recomputed",
+"share_interruption_reason","diploma","DEAES","exclusion",3.94431554524362,"percent",51,1293,"DEAES!F51 / DEAES!F60","recomputed",
+"share_interruption_reason","diploma","DEAF","exclusion",,"percent",,267,"DEAF!F51 / DEAF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DETISF","exclusion",,"percent",,96,"DETISF!F51 / DETISF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEME","exclusion",4.22535211267606,"percent",24,568,"DEME!F51 / DEME!F60","recomputed",
+"share_interruption_reason","diploma","DEETS","exclusion",,"percent",,23,"DEETS!F51 / DEETS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEES","exclusion",3.52526439482961,"percent",30,851,"DEES!F51 / DEES!F60","recomputed",
+"share_interruption_reason","diploma","DEEJE","exclusion",5.67375886524823,"percent",24,423,"DEEJE!F51 / DEEJE!F60","recomputed",
+"share_interruption_reason","diploma","DECESF","exclusion",,"percent",,128,"DECESF!F51 / DECESF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEASS","exclusion",,"percent",,424,"DEASS!F51 / DEASS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DPF","exclusion",,"percent",,,"DPF!F51 / DPF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","MJPM","exclusion",,"percent",,40,"MJPM!F51 / MJPM!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEMF","exclusion",,"percent",,11,"DEMF!F51 / DEMF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFERUIS","exclusion",,"percent",,58,"CAFERUIS!F51 / CAFERUIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFDES","exclusion",,"percent",,31,"CAFDES!F51 / CAFDES!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEIS","exclusion",,"percent",,15,"DEIS!F51 / DEIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","ALL","internship_workstudy",9.90543735224586,"percent",419,4230,"TOTAL!F55 / TOTAL!F60","recomputed",
+"share_interruption_reason","diploma","DEAES","internship_workstudy",12.2196442382057,"percent",158,1293,"DEAES!F55 / DEAES!F60","recomputed",
+"share_interruption_reason","diploma","DEAF","internship_workstudy",,"percent",,267,"DEAF!F55 / DEAF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DETISF","internship_workstudy",,"percent",,96,"DETISF!F55 / DETISF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEME","internship_workstudy",15.8450704225352,"percent",90,568,"DEME!F55 / DEME!F60","recomputed",
+"share_interruption_reason","diploma","DEETS","internship_workstudy",,"percent",,23,"DEETS!F55 / DEETS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEES","internship_workstudy",8.69565217391304,"percent",74,851,"DEES!F55 / DEES!F60","recomputed",
+"share_interruption_reason","diploma","DEEJE","internship_workstudy",8.98345153664303,"percent",38,423,"DEEJE!F55 / DEEJE!F60","recomputed",
+"share_interruption_reason","diploma","DECESF","internship_workstudy",17.1875,"percent",22,128,"DECESF!F55 / DECESF!F60","recomputed",
+"share_interruption_reason","diploma","DEASS","internship_workstudy",7.07547169811321,"percent",30,424,"DEASS!F55 / DEASS!F60","recomputed",
+"share_interruption_reason","diploma","DPF","internship_workstudy",,"percent",,,"DPF!F55 / DPF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","MJPM","internship_workstudy",,"percent",,40,"MJPM!F55 / MJPM!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEMF","internship_workstudy",,"percent",,11,"DEMF!F55 / DEMF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFERUIS","internship_workstudy",,"percent",,58,"CAFERUIS!F55 / CAFERUIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFDES","internship_workstudy",,"percent",,31,"CAFDES!F55 / CAFDES!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEIS","internship_workstudy",,"percent",,15,"DEIS!F55 / DEIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","ALL","job_situation_change",6.90307328605201,"percent",292,4230,"TOTAL!F53 / TOTAL!F60","recomputed",
+"share_interruption_reason","diploma","DEAES","job_situation_change",9.35808197989173,"percent",121,1293,"DEAES!F53 / DEAES!F60","recomputed",
+"share_interruption_reason","diploma","DEAF","job_situation_change",21.7228464419476,"percent",58,267,"DEAF!F53 / DEAF!F60","recomputed",
+"share_interruption_reason","diploma","DETISF","job_situation_change",12.5,"percent",12,96,"DETISF!F53 / DETISF!F60","recomputed",
+"share_interruption_reason","diploma","DEME","job_situation_change",5.98591549295775,"percent",34,568,"DEME!F53 / DEME!F60","recomputed",
+"share_interruption_reason","diploma","DEETS","job_situation_change",,"percent",,23,"DEETS!F53 / DEETS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEES","job_situation_change",3.05522914218566,"percent",26,851,"DEES!F53 / DEES!F60","recomputed",
+"share_interruption_reason","diploma","DEEJE","job_situation_change",1.6548463356974,"percent",7,423,"DEEJE!F53 / DEEJE!F60","recomputed",
+"share_interruption_reason","diploma","DECESF","job_situation_change",7.8125,"percent",10,128,"DECESF!F53 / DECESF!F60","recomputed",
+"share_interruption_reason","diploma","DEASS","job_situation_change",,"percent",,424,"DEASS!F53 / DEASS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DPF","job_situation_change",,"percent",,,"DPF!F53 / DPF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","MJPM","job_situation_change",20,"percent",8,40,"MJPM!F53 / MJPM!F60","recomputed",
+"share_interruption_reason","diploma","DEMF","job_situation_change",,"percent",,11,"DEMF!F53 / DEMF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFERUIS","job_situation_change",12.0689655172414,"percent",7,58,"CAFERUIS!F53 / CAFERUIS!F60","recomputed",
+"share_interruption_reason","diploma","CAFDES","job_situation_change",,"percent",,31,"CAFDES!F53 / CAFDES!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEIS","job_situation_change",,"percent",,15,"DEIS!F53 / DEIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","ALL","financial",6.26477541371158,"percent",265,4230,"TOTAL!F57 / TOTAL!F60","recomputed",
+"share_interruption_reason","diploma","DEAES","financial",5.33642691415313,"percent",69,1293,"DEAES!F57 / DEAES!F60","recomputed",
+"share_interruption_reason","diploma","DEAF","financial",,"percent",,267,"DEAF!F57 / DEAF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DETISF","financial",10.4166666666667,"percent",10,96,"DETISF!F57 / DETISF!F60","recomputed",
+"share_interruption_reason","diploma","DEME","financial",7.04225352112676,"percent",40,568,"DEME!F57 / DEME!F60","recomputed",
+"share_interruption_reason","diploma","DEETS","financial",,"percent",,23,"DEETS!F57 / DEETS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEES","financial",3.05522914218566,"percent",26,851,"DEES!F57 / DEES!F60","recomputed",
+"share_interruption_reason","diploma","DEEJE","financial",10.4018912529551,"percent",44,423,"DEEJE!F57 / DEEJE!F60","recomputed",
+"share_interruption_reason","diploma","DECESF","financial",,"percent",,128,"DECESF!F57 / DECESF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEASS","financial",13.2075471698113,"percent",56,424,"DEASS!F57 / DEASS!F60","recomputed",
+"share_interruption_reason","diploma","DPF","financial",,"percent",,,"DPF!F57 / DPF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","MJPM","financial",,"percent",,40,"MJPM!F57 / MJPM!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEMF","financial",,"percent",,11,"DEMF!F57 / DEMF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFERUIS","financial",,"percent",,58,"CAFERUIS!F57 / CAFERUIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFDES","financial",,"percent",,31,"CAFDES!F57 / CAFDES!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEIS","financial",,"percent",,15,"DEIS!F57 / DEIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","ALL","other",4.91725768321513,"percent",208,4230,"TOTAL!F58 / TOTAL!F60","recomputed",
+"share_interruption_reason","diploma","DEAES","other",1.46945088940449,"percent",19,1293,"DEAES!F58 / DEAES!F60","recomputed",
+"share_interruption_reason","diploma","DEAF","other",47.940074906367,"percent",128,267,"DEAF!F58 / DEAF!F60","recomputed",
+"share_interruption_reason","diploma","DETISF","other",,"percent",,96,"DETISF!F58 / DETISF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEME","other",1.76056338028169,"percent",10,568,"DEME!F58 / DEME!F60","recomputed",
+"share_interruption_reason","diploma","DEETS","other",,"percent",,23,"DEETS!F58 / DEETS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEES","other",1.52761457109283,"percent",13,851,"DEES!F58 / DEES!F60","recomputed",
+"share_interruption_reason","diploma","DEEJE","other",4.72813238770686,"percent",20,423,"DEEJE!F58 / DEEJE!F60","recomputed",
+"share_interruption_reason","diploma","DECESF","other",,"percent",,128,"DECESF!F58 / DECESF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEASS","other",2.59433962264151,"percent",11,424,"DEASS!F58 / DEASS!F60","recomputed",
+"share_interruption_reason","diploma","DPF","other",,"percent",,,"DPF!F58 / DPF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","MJPM","other",,"percent",,40,"MJPM!F58 / MJPM!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEMF","other",,"percent",,11,"DEMF!F58 / DEMF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFERUIS","other",,"percent",,58,"CAFERUIS!F58 / CAFERUIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFDES","other",,"percent",,31,"CAFDES!F58 / CAFDES!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEIS","other",,"percent",,15,"DEIS!F58 / DEIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","ALL","unknown",17.1158392434988,"percent",724,4230,"TOTAL!F59 / TOTAL!F60","recomputed",
+"share_interruption_reason","diploma","DEAES","unknown",11.523588553751,"percent",149,1293,"DEAES!F59 / DEAES!F60","recomputed",
+"share_interruption_reason","diploma","DEAF","unknown",8.61423220973783,"percent",23,267,"DEAF!F59 / DEAF!F60","recomputed",
+"share_interruption_reason","diploma","DETISF","unknown",14.5833333333333,"percent",14,96,"DETISF!F59 / DETISF!F60","recomputed",
+"share_interruption_reason","diploma","DEME","unknown",16.7253521126761,"percent",95,568,"DEME!F59 / DEME!F60","recomputed",
+"share_interruption_reason","diploma","DEETS","unknown",26.0869565217391,"percent",6,23,"DEETS!F59 / DEETS!F60","recomputed",
+"share_interruption_reason","diploma","DEES","unknown",24.9118683901293,"percent",212,851,"DEES!F59 / DEES!F60","recomputed",
+"share_interruption_reason","diploma","DEEJE","unknown",19.1489361702128,"percent",81,423,"DEEJE!F59 / DEEJE!F60","recomputed",
+"share_interruption_reason","diploma","DECESF","unknown",21.09375,"percent",27,128,"DECESF!F59 / DECESF!F60","recomputed",
+"share_interruption_reason","diploma","DEASS","unknown",21.6981132075472,"percent",92,424,"DEASS!F59 / DEASS!F60","recomputed",
+"share_interruption_reason","diploma","DPF","unknown",,"percent",,,"DPF!F59 / DPF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","MJPM","unknown",17.5,"percent",7,40,"MJPM!F59 / MJPM!F60","recomputed",
+"share_interruption_reason","diploma","DEMF","unknown",,"percent",,11,"DEMF!F59 / DEMF!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","CAFERUIS","unknown",18.9655172413793,"percent",11,58,"CAFERUIS!F59 / CAFERUIS!F60","recomputed",
+"share_interruption_reason","diploma","CAFDES","unknown",,"percent",,31,"CAFDES!F59 / CAFDES!F60","recomputed","not computable: component suppressed or not applicable"
+"share_interruption_reason","diploma","DEIS","unknown",,"percent",,15,"DEIS!F59 / DEIS!F60","recomputed","not computable: component suppressed or not applicable"
+"share_of_fundings","diploma","ALL","regional_council",49.9175310632995,"percent",27238,54566,"TOTAL!G86 / TOTAL!G92","recomputed",
+"share_of_fundings","diploma","DEAES","regional_council",46.9500324464633,"percent",4341,9246,"DEAES!G84 / DEAES!G90","recomputed",
+"share_of_fundings","diploma","DEAF","regional_council",1.17496261482589,"percent",55,4681,"DEAF!G84 / DEAF!G90","recomputed",
+"share_of_fundings","diploma","DETISF","regional_council",62.687969924812,"percent",667,1064,"DETISF!G84 / DETISF!G90","recomputed",
+"share_of_fundings","diploma","DEME","regional_council",54.1764508554176,"percent",3230,5962,"DEME!G84 / DEME!G90","recomputed",
+"share_of_fundings","diploma","DEETS","regional_council",55.858310626703,"percent",205,367,"DEETS!G86 / DEETS!G92","recomputed",
+"share_of_fundings","diploma","DEES","regional_council",58.547209006232,"percent",8737,14923,"DEES!G86 / DEES!G92","recomputed",
+"share_of_fundings","diploma","DEEJE","regional_council",69.0979782270607,"percent",4443,6430,"DEEJE!G86 / DEEJE!G92","recomputed",
+"share_of_fundings","diploma","DECESF","regional_council",38.5350318471338,"percent",363,942,"DECESF!G84 / DECESF!G90","recomputed",
+"share_of_fundings","diploma","DEASS","regional_council",79.1904761904762,"percent",4989,6300,"DEASS!G86 / DEASS!G92","recomputed",
+"share_of_fundings","diploma","DPF","regional_council",,"percent",,51,"DPF!G84 / DPF!G90","recomputed","not computable: component suppressed or not applicable"
+"share_of_fundings","diploma","MJPM","regional_council",0.701754385964912,"percent",6,855,"MJPM!G84 / MJPM!G90","recomputed",
+"share_of_fundings","diploma","DEMF","regional_council",15.2542372881356,"percent",27,177,"DEMF!G84 / DEMF!G90","recomputed",
+"share_of_fundings","diploma","CAFERUIS","regional_council",4.72136222910217,"percent",122,2584,"CAFERUIS!G84 / CAFERUIS!G90","recomputed",
+"share_of_fundings","diploma","CAFDES","regional_council",5.97667638483965,"percent",41,686,"CAFDES!G84 / CAFDES!G90","recomputed",
+"share_of_fundings","diploma","DEIS","regional_council",4.02684563758389,"percent",12,298,"DEIS!G84 / DEIS!G90","recomputed",
+"share_of_fundings","diploma","ALL","departmental_council",4.31953964006891,"percent",2357,54566,"TOTAL!G87 / TOTAL!G92","recomputed",
+"share_of_fundings","diploma","DEAES","departmental_council",0.378542072247458,"percent",35,9246,"DEAES!G85 / DEAES!G90","recomputed",
+"share_of_fundings","diploma","DEAF","departmental_council",44.6485793633839,"percent",2090,4681,"DEAF!G85 / DEAF!G90","recomputed",
+"share_of_fundings","diploma","DETISF","departmental_council",,"percent",,1064,"DETISF!G85 / DETISF!G90","recomputed","not computable: component suppressed or not applicable"
+"share_of_fundings","diploma","DEME","departmental_council",0.821871855082187,"percent",49,5962,"DEME!G85 / DEME!G90","recomputed",
+"share_of_fundings","diploma","DEETS","departmental_council",0,"percent",0,367,"DEETS!G87 / DEETS!G92","recomputed",
+"share_of_fundings","diploma","DEES","departmental_council",0.294846880654024,"percent",44,14923,"DEES!G87 / DEES!G92","recomputed",
+"share_of_fundings","diploma","DEEJE","departmental_council",1.22861586314152,"percent",79,6430,"DEEJE!G87 / DEEJE!G92","recomputed",
+"share_of_fundings","diploma","DECESF","departmental_council",0,"percent",0,942,"DECESF!G85 / DECESF!G90","recomputed",
+"share_of_fundings","diploma","DEASS","departmental_council",0.682539682539683,"percent",43,6300,"DEASS!G87 / DEASS!G92","recomputed",
+"share_of_fundings","diploma","DPF","departmental_council",,"percent",,51,"DPF!G85 / DPF!G90","recomputed","not computable: component suppressed or not applicable"
+"share_of_fundings","diploma","MJPM","departmental_council",0.350877192982456,"percent",3,855,"MJPM!G85 / MJPM!G90","recomputed",
+"share_of_fundings","diploma","DEMF","departmental_council",0,"percent",0,177,"DEMF!G85 / DEMF!G90","recomputed",
+"share_of_fundings","diploma","CAFERUIS","departmental_council",0.503095975232198,"percent",13,2584,"CAFERUIS!G85 / CAFERUIS!G90","recomputed",
+"share_of_fundings","diploma","CAFDES","departmental_council",0.145772594752187,"percent",1,686,"CAFDES!G85 / CAFDES!G90","recomputed",
+"share_of_fundings","diploma","DEIS","departmental_council",0,"percent",0,298,"DEIS!G85 / DEIS!G90","recomputed",
+"share_of_fundings","diploma","ALL","pole_emploi",2.26881208078291,"percent",1238,54566,"TOTAL!G89 / TOTAL!G92","recomputed",
+"share_of_fundings","diploma","DEAES","pole_emploi",5.39692840147091,"percent",499,9246,"DEAES!G87 / DEAES!G90","recomputed",
+"share_of_fundings","diploma","DEAF","pole_emploi",0,"percent",0,4681,"DEAF!G87 / DEAF!G90","recomputed",
+"share_of_fundings","diploma","DETISF","pole_emploi",2.91353383458647,"percent",31,1064,"DETISF!G87 / DETISF!G90","recomputed",
+"share_of_fundings","diploma","DEME","pole_emploi",2.04629319020463,"percent",122,5962,"DEME!G87 / DEME!G90","recomputed",
+"share_of_fundings","diploma","DEETS","pole_emploi",4.63215258855586,"percent",17,367,"DEETS!G89 / DEETS!G92","recomputed",
+"share_of_fundings","diploma","DEES","pole_emploi",1.12577899886082,"percent",168,14923,"DEES!G89 / DEES!G92","recomputed",
+"share_of_fundings","diploma","DEEJE","pole_emploi",1.18195956454121,"percent",76,6430,"DEEJE!G89 / DEEJE!G92","recomputed",
+"share_of_fundings","diploma","DECESF","pole_emploi",2.12314225053079,"percent",20,942,"DECESF!G87 / DECESF!G90","recomputed",
+"share_of_fundings","diploma","DEASS","pole_emploi",2.63492063492063,"percent",166,6300,"DEASS!G89 / DEASS!G92","recomputed",
+"share_of_fundings","diploma","DPF","pole_emploi",,"percent",,51,"DPF!G87 / DPF!G90","recomputed","not computable: component suppressed or not applicable"
+"share_of_fundings","diploma","MJPM","pole_emploi",3.74269005847953,"percent",32,855,"MJPM!G87 / MJPM!G90","recomputed",
+"share_of_fundings","diploma","DEMF","pole_emploi",5.64971751412429,"percent",10,177,"DEMF!G87 / DEMF!G90","recomputed",
+"share_of_fundings","diploma","CAFERUIS","pole_emploi",3.13467492260062,"percent",81,2584,"CAFERUIS!G87 / CAFERUIS!G90","recomputed",
+"share_of_fundings","diploma","CAFDES","pole_emploi",2.04081632653061,"percent",14,686,"CAFDES!G87 / CAFDES!G90","recomputed",
+"share_of_fundings","diploma","DEIS","pole_emploi",0.671140939597315,"percent",2,298,"DEIS!G87 / DEIS!G90","recomputed",
+"share_of_fundings","diploma","ALL","opco",16.3600043983433,"percent",8927,54566,"TOTAL!G88 / TOTAL!G92","recomputed",
+"share_of_fundings","diploma","DEAES","opco",23.7508111615834,"percent",2196,9246,"DEAES!G86 / DEAES!G90","recomputed",
+"share_of_fundings","diploma","DEAF","opco",6.75069429609058,"percent",316,4681,"DEAF!G86 / DEAF!G90","recomputed",
+"share_of_fundings","diploma","DETISF","opco",15.6954887218045,"percent",167,1064,"DETISF!G86 / DETISF!G90","recomputed",
+"share_of_fundings","diploma","DEME","opco",19.5068768869507,"percent",1163,5962,"DEME!G86 / DEME!G90","recomputed",
+"share_of_fundings","diploma","DEETS","opco",9.80926430517711,"percent",36,367,"DEETS!G88 / DEETS!G92","recomputed",
+"share_of_fundings","diploma","DEES","opco",20.5521677946794,"percent",3067,14923,"DEES!G88 / DEES!G92","recomputed",
+"share_of_fundings","diploma","DEEJE","opco",10.4821150855365,"percent",674,6430,"DEEJE!G88 / DEEJE!G92","recomputed",
+"share_of_fundings","diploma","DECESF","opco",21.0191082802548,"percent",198,942,"DECESF!G86 / DECESF!G90","recomputed",
+"share_of_fundings","diploma","DEASS","opco",4.87301587301587,"percent",307,6300,"DEASS!G88 / DEASS!G92","recomputed",
+"share_of_fundings","diploma","DPF","opco",,"percent",,51,"DPF!G86 / DPF!G90","recomputed","not computable: component suppressed or not applicable"
+"share_of_fundings","diploma","MJPM","opco",21.0526315789474,"percent",180,855,"MJPM!G86 / MJPM!G90","recomputed",
+"share_of_fundings","diploma","DEMF","opco",7.90960451977401,"percent",14,177,"DEMF!G86 / DEMF!G90","recomputed",
+"share_of_fundings","diploma","CAFERUIS","opco",15.6733746130031,"percent",405,2584,"CAFERUIS!G86 / CAFERUIS!G90","recomputed",
+"share_of_fundings","diploma","CAFDES","opco",21.2827988338192,"percent",146,686,"CAFDES!G86 / CAFDES!G90","recomputed",
+"share_of_fundings","diploma","DEIS","opco",19.4630872483221,"percent",58,298,"DEIS!G86 / DEIS!G90","recomputed",
+"share_of_fundings","diploma","ALL","employers",20.1114246966976,"percent",10974,54566,"TOTAL!G90 / TOTAL!G92","recomputed",
+"share_of_fundings","diploma","DEAES","employers",19.8356045857668,"percent",1834,9246,"DEAES!G88 / DEAES!G90","recomputed",
+"share_of_fundings","diploma","DEAF","employers",30.6131168553728,"percent",1433,4681,"DEAF!G88 / DEAF!G90","recomputed",
+"share_of_fundings","diploma","DETISF","employers",16.1654135338346,"percent",172,1064,"DETISF!G88 / DETISF!G90","recomputed",
+"share_of_fundings","diploma","DEME","employers",18.0308621268031,"percent",1075,5962,"DEME!G88 / DEME!G90","recomputed",
+"share_of_fundings","diploma","DEETS","employers",28.0653950953678,"percent",103,367,"DEETS!G90 / DEETS!G92","recomputed",
+"share_of_fundings","diploma","DEES","employers",15.164511157274,"percent",2263,14923,"DEES!G90 / DEES!G92","recomputed",
+"share_of_fundings","diploma","DEEJE","employers",14.2923794712286,"percent",919,6430,"DEEJE!G90 / DEEJE!G92","recomputed",
+"share_of_fundings","diploma","DECESF","employers",15.3927813163482,"percent",145,942,"DECESF!G88 / DECESF!G90","recomputed",
+"share_of_fundings","diploma","DEASS","employers",9.74603174603175,"percent",614,6300,"DEASS!G90 / DEASS!G92","recomputed",
+"share_of_fundings","diploma","DPF","employers",98.0392156862745,"percent",50,51,"DPF!G88 / DPF!G90","recomputed",
+"share_of_fundings","diploma","MJPM","employers",42.8070175438597,"percent",366,855,"MJPM!G88 / MJPM!G90","recomputed",
+"share_of_fundings","diploma","DEMF","employers",18.0790960451977,"percent",32,177,"DEMF!G88 / DEMF!G90","recomputed",
+"share_of_fundings","diploma","CAFERUIS","employers",55.1470588235294,"percent",1425,2584,"CAFERUIS!G88 / CAFERUIS!G90","recomputed",
+"share_of_fundings","diploma","CAFDES","employers",54.5189504373178,"percent",374,686,"CAFDES!G88 / CAFDES!G90","recomputed",
+"share_of_fundings","diploma","DEIS","employers",56.7114093959732,"percent",169,298,"DEIS!G88 / DEIS!G90","recomputed",
+"share_of_fundings","diploma","ALL","other_bodies",7.02268812080783,"percent",3832,54566,"TOTAL!G91 / TOTAL!G92","recomputed",
+"share_of_fundings","diploma","DEAES","other_bodies",3.68808133246809,"percent",341,9246,"DEAES!G89 / DEAES!G90","recomputed",
+"share_of_fundings","diploma","DEAF","other_bodies",16.8126468703269,"percent",787,4681,"DEAF!G89 / DEAF!G90","recomputed",
+"share_of_fundings","diploma","DETISF","other_bodies",,"percent",,1064,"DETISF!G89 / DETISF!G90","recomputed","not computable: component suppressed or not applicable"
+"share_of_fundings","diploma","DEME","other_bodies",5.41764508554176,"percent",323,5962,"DEME!G89 / DEME!G90","recomputed",
+"share_of_fundings","diploma","DEETS","other_bodies",1.63487738419619,"percent",6,367,"DEETS!G91 / DEETS!G92","recomputed",
+"share_of_fundings","diploma","DEES","other_bodies",4.31548616229981,"percent",644,14923,"DEES!G91 / DEES!G92","recomputed",
+"share_of_fundings","diploma","DEEJE","other_bodies",3.71695178849145,"percent",239,6430,"DEEJE!G91 / DEEJE!G92","recomputed",
+"share_of_fundings","diploma","DECESF","other_bodies",22.9299363057325,"percent",216,942,"DECESF!G89 / DECESF!G90","recomputed",
+"share_of_fundings","diploma","DEASS","other_bodies",2.87301587301587,"percent",181,6300,"DEASS!G91 / DEASS!G92","recomputed",
+"share_of_fundings","diploma","DPF","other_bodies",,"percent",,51,"DPF!G89 / DPF!G90","recomputed","not computable: component suppressed or not applicable"
+"share_of_fundings","diploma","MJPM","other_bodies",31.3450292397661,"percent",268,855,"MJPM!G89 / MJPM!G90","recomputed",
+"share_of_fundings","diploma","DEMF","other_bodies",53.1073446327684,"percent",94,177,"DEMF!G89 / DEMF!G90","recomputed",
+"share_of_fundings","diploma","CAFERUIS","other_bodies",20.8204334365325,"percent",538,2584,"CAFERUIS!G89 / CAFERUIS!G90","recomputed",
+"share_of_fundings","diploma","CAFDES","other_bodies",16.0349854227405,"percent",110,686,"CAFDES!G89 / CAFDES!G90","recomputed",
+"share_of_fundings","diploma","DEIS","other_bodies",19.1275167785235,"percent",57,298,"DEIS!G89 / DEIS!G90","recomputed",
+"share_enrolled_without_funding","diploma","ALL",,4.77531036894562,"percent",2731,57190,"TOTAL!G93 / TOTAL!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DEAES",,1.16166505324298,"percent",108,9297,"DEAES!G91 / DEAES!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DEAF",,,"percent",,4678,"DEAF!G91 / DEAF!F12","recomputed","not computable: component suppressed or not applicable"
+"share_enrolled_without_funding","diploma","DETISF",,2.11981566820277,"percent",23,1085,"DETISF!G91 / DETISF!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DEME",,3.50793650793651,"percent",221,6300,"DEME!G91 / DEME!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DEETS",,,"percent",,374,"DEETS!G93 / DEETS!F12","recomputed","not computable: component suppressed or not applicable"
+"share_enrolled_without_funding","diploma","DEES",,3.76056247177966,"percent",583,15503,"DEES!G93 / DEES!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DEEJE",,0.92464170134073,"percent",60,6489,"DEEJE!G93 / DEEJE!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DECESF",,43.3066008636644,"percent",702,1621,"DECESF!G91 / DECESF!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DEASS",,5.34155883238038,"percent",355,6646,"DEASS!G93 / DEASS!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DPF",,,"percent",,51,"DPF!G91 / DPF!F12","recomputed","not computable: component suppressed or not applicable"
+"share_enrolled_without_funding","diploma","MJPM",,6.09080841638981,"percent",55,903,"MJPM!G91 / MJPM!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DEMF",,33.8762214983713,"percent",104,307,"DEMF!G91 / DEMF!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","CAFERUIS",,11.0785033015407,"percent",302,2726,"CAFERUIS!G91 / CAFERUIS!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","CAFDES",,17.6878612716763,"percent",153,865,"CAFDES!G91 / CAFDES!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"share_enrolled_without_funding","diploma","DEIS",,15.6521739130435,"percent",54,345,"DEIS!G91 / DEIS!F12","recomputed","caution: item non-response on funding (anomaly A4)"
+"vae_full_validation","diploma","DEAES",,1624,"count",,,"DEAES!G115","extracted",
+"vae_full_validation","diploma","DEAF",,9,"count",,,"DEAF!G115","extracted",
+"vae_full_validation","diploma","DETISF",,29,"count",,,"DETISF!G115","extracted",
+"vae_full_validation","diploma","DEME",,1327,"count",,,"DEME!E115","extracted",
+"vae_full_validation","diploma","DEETS",,103,"count",,,"DEETS!E117","extracted",
+"vae_full_validation","diploma","DEES",,2695,"count",,,"DEES!E117","extracted",
+"vae_full_validation","diploma","DEEJE",,803,"count",,,"DEEJE!G117","extracted",
+"vae_full_validation","diploma","DECESF",,151,"count",,,"DECESF!E115","extracted",
+"vae_full_validation","diploma","DEASS",,249,"count",,,"DEASS!G117","extracted",
+"vae_full_validation","diploma","DEMF",,6,"count",,,"DEMF!G115","extracted",
+"vae_full_validation","diploma","CAFERUIS",,222,"count",,,"CAFERUIS!G115","extracted",
+"vae_full_validation","diploma","CAFDES",,,"count",,,"CAFDES!G115","extracted","published code: not_available"
+"vae_full_validation","diploma","DEIS",,13,"count",,,"DEIS!G115","extracted",
+"graduates_partial_vae","diploma","ALL",,32,"count",,,"TOTAL!F66","extracted",
+"graduates_partial_vae","diploma","DEAES",,6,"count",,,"DEAES!F66","extracted",
+"graduates_partial_vae","diploma","DEAF",,,"count",,,"DEAF!F66","extracted","published code: suppressed"
+"graduates_partial_vae","diploma","DETISF",,0,"count",,,"DETISF!F66","extracted",
+"graduates_partial_vae","diploma","DEME",,,"count",,,"DEME!F66","extracted","published code: suppressed"
+"graduates_partial_vae","diploma","DEETS",,0,"count",,,"DEETS!F66","extracted",
+"graduates_partial_vae","diploma","DEES",,,"count",,,"DEES!F66","extracted","published code: suppressed"
+"graduates_partial_vae","diploma","DEEJE",,1,"count",,,"DEEJE!F66","extracted",
+"graduates_partial_vae","diploma","DECESF",,3,"count",,,"DECESF!F66","extracted",
+"graduates_partial_vae","diploma","DEASS",,8,"count",,,"DEASS!F66","extracted",
+"graduates_partial_vae","diploma","DPF",,,"count",,,"DPF!F66","extracted","published code: suppressed"
+"graduates_partial_vae","diploma","MJPM",,,"count",,,"MJPM!F66","extracted","published code: suppressed"
+"graduates_partial_vae","diploma","DEMF",,,"count",,,"DEMF!F66","extracted","published code: suppressed"
+"graduates_partial_vae","diploma","CAFERUIS",,5,"count",,,"CAFERUIS!F66","extracted",
+"graduates_partial_vae","diploma","CAFDES",,5,"count",,,"CAFDES!F66","extracted",
+"graduates_partial_vae","diploma","DEIS",,,"count",,,"DEIS!F66","extracted","published code: suppressed"
+"graduates_reduced_schooling","diploma","ALL",,1424,"count",,,"TOTAL!F68","extracted",
+"graduates_reduced_schooling","diploma","DEAES",,408,"count",,,"DEAES!F68","extracted",
+"graduates_reduced_schooling","diploma","DEAF",,,"count",,,"DEAF!F68","extracted","published code: suppressed"
+"graduates_reduced_schooling","diploma","DETISF",,10,"count",,,"DETISF!F68","extracted",
+"graduates_reduced_schooling","diploma","DEME",,151,"count",,,"DEME!F68","extracted",
+"graduates_reduced_schooling","diploma","DEETS",,8,"count",,,"DEETS!F68","extracted",
+"graduates_reduced_schooling","diploma","DEES",,177,"count",,,"DEES!F68","extracted",
+"graduates_reduced_schooling","diploma","DEEJE",,35,"count",,,"DEEJE!F68","extracted",
+"graduates_reduced_schooling","diploma","DECESF",,14,"count",,,"DECESF!F68","extracted",
+"graduates_reduced_schooling","diploma","DEASS",,51,"count",,,"DEASS!F68","extracted",
+"graduates_reduced_schooling","diploma","DPF",,28,"count",,,"DPF!F68","extracted",
+"graduates_reduced_schooling","diploma","MJPM",,272,"count",,,"MJPM!F68","extracted",
+"graduates_reduced_schooling","diploma","DEMF",,14,"count",,,"DEMF!F68","extracted",
+"graduates_reduced_schooling","diploma","CAFERUIS",,189,"count",,,"CAFERUIS!F68","extracted",
+"graduates_reduced_schooling","diploma","CAFDES",,58,"count",,,"CAFDES!F68","extracted",
+"graduates_reduced_schooling","diploma","DEIS",,9,"count",,,"DEIS!F68","extracted",
+"enrolled_by_region","region","84",,6292,"count",,,"Reg inscrits totaux!Q8","extracted",
+"enrolled_by_region","region","27",,1880,"count",,,"Reg inscrits totaux!Q9","extracted",
+"enrolled_by_region","region","53",,3070,"count",,,"Reg inscrits totaux!Q10","extracted",
+"enrolled_by_region","region","24",,2181,"count",,,"Reg inscrits totaux!Q11","extracted",
+"enrolled_by_region","region","94",,249,"count",,,"Reg inscrits totaux!Q12","extracted",
+"enrolled_by_region","region","44",,4354,"count",,,"Reg inscrits totaux!Q13","extracted",
+"enrolled_by_region","region","32",,6423,"count",,,"Reg inscrits totaux!Q14","extracted",
+"enrolled_by_region","region","11",,9959,"count",,,"Reg inscrits totaux!Q15","extracted",
+"enrolled_by_region","region","28",,2380,"count",,,"Reg inscrits totaux!Q16","extracted",
+"enrolled_by_region","region","75",,5706,"count",,,"Reg inscrits totaux!Q17","extracted",
+"enrolled_by_region","region","76",,5809,"count",,,"Reg inscrits totaux!Q18","extracted",
+"enrolled_by_region","region","52",,2803,"count",,,"Reg inscrits totaux!Q19","extracted",
+"enrolled_by_region","region","93",,4301,"count",,,"Reg inscrits totaux!Q20","extracted",
+"enrolled_by_region","region","01",,190,"count",,,"Reg inscrits totaux!Q22","extracted",
+"enrolled_by_region","region","03",,143,"count",,,"Reg inscrits totaux!Q23","extracted",
+"enrolled_by_region","region","04",,1031,"count",,,"Reg inscrits totaux!Q24","extracted",
+"enrolled_by_region","region","02",,264,"count",,,"Reg inscrits totaux!Q25","extracted",
+"enrolled_by_region","region","06",,155,"count",,,"Reg inscrits totaux!Q26","extracted",
+"share_enrolled_by_region","region","84",,11.0019234131841,"percent",6292,57190,"Reg inscrits totaux!Q8 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","27",,3.28728798741039,"percent",1880,57190,"Reg inscrits totaux!Q9 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","53",,5.36807134114356,"percent",3070,57190,"Reg inscrits totaux!Q10 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","24",,3.81360377688407,"percent",2181,57190,"Reg inscrits totaux!Q11 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","94",,0.435390802587865,"percent",249,57190,"Reg inscrits totaux!Q12 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","44",,7.61321909424725,"percent",4354,57190,"Reg inscrits totaux!Q13 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","32",,11.2309844378388,"percent",6423,57190,"Reg inscrits totaux!Q14 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","11",,17.4138835460745,"percent",9959,57190,"Reg inscrits totaux!Q15 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","28",,4.16156670746634,"percent",2380,57190,"Reg inscrits totaux!Q16 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","75",,9.97726875327855,"percent",5706,57190,"Reg inscrits totaux!Q17 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","76",,10.1573701696101,"percent",5809,57190,"Reg inscrits totaux!Q18 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","52",,4.90120650463368,"percent",2803,57190,"Reg inscrits totaux!Q19 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","93",,7.52054554992131,"percent",4301,57190,"Reg inscrits totaux!Q20 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","01",,0.332225913621262,"percent",190,57190,"Reg inscrits totaux!Q22 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","03",,0.250043713936003,"percent",143,57190,"Reg inscrits totaux!Q23 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","04",,1.80276272075538,"percent",1031,57190,"Reg inscrits totaux!Q24 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","02",,0.461619164189544,"percent",264,57190,"Reg inscrits totaux!Q25 / Reg inscrits totaux!Q27","recomputed",
+"share_enrolled_by_region","region","06",,0.271026403217346,"percent",155,57190,"Reg inscrits totaux!Q26 / Reg inscrits totaux!Q27","recomputed",
+"programmes_total_by_region","region","84",,150,"count",,,"Reg formation!Q9","extracted",
+"programmes_total_by_region","region","27",,36,"count",,,"Reg formation!Q10","extracted",
+"programmes_total_by_region","region","53",,68,"count",,,"Reg formation!Q11","extracted",
+"programmes_total_by_region","region","24",,31,"count",,,"Reg formation!Q12","extracted",
+"programmes_total_by_region","region","94",,11,"count",,,"Reg formation!Q13","extracted",
+"programmes_total_by_region","region","44",,126,"count",,,"Reg formation!Q14","extracted",
+"programmes_total_by_region","region","32",,136,"count",,,"Reg formation!Q15","extracted",
+"programmes_total_by_region","region","11",,129,"count",,,"Reg formation!Q16","extracted",
+"programmes_total_by_region","region","28",,48,"count",,,"Reg formation!Q17","extracted",
+"programmes_total_by_region","region","75",,109,"count",,,"Reg formation!Q18","extracted",
+"programmes_total_by_region","region","76",,91,"count",,,"Reg formation!Q19","extracted",
+"programmes_total_by_region","region","52",,55,"count",,,"Reg formation!Q20","extracted",
+"programmes_total_by_region","region","93",,77,"count",,,"Reg formation!Q21","extracted",
+"programmes_total_by_region","region","01",,8,"count",,,"Reg formation!Q23","extracted",
+"programmes_total_by_region","region","03",,5,"count",,,"Reg formation!Q24","extracted",
+"programmes_total_by_region","region","04",,16,"count",,,"Reg formation!Q25","extracted",
+"programmes_total_by_region","region","02",,9,"count",,,"Reg formation!Q26","extracted",
+"programmes_total_by_region","region","06",,7,"count",,,"Reg formation!Q27","extracted",
+"share_programmes_total_by_region","region","84",,13.4892086330935,"percent",150,1112,"Reg formation!Q9 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","27",,3.23741007194245,"percent",36,1112,"Reg formation!Q10 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","53",,6.11510791366906,"percent",68,1112,"Reg formation!Q11 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","24",,2.78776978417266,"percent",31,1112,"Reg formation!Q12 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","94",,0.989208633093525,"percent",11,1112,"Reg formation!Q13 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","44",,11.3309352517986,"percent",126,1112,"Reg formation!Q14 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","32",,12.2302158273381,"percent",136,1112,"Reg formation!Q15 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","11",,11.6007194244604,"percent",129,1112,"Reg formation!Q16 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","28",,4.31654676258993,"percent",48,1112,"Reg formation!Q17 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","75",,9.80215827338129,"percent",109,1112,"Reg formation!Q18 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","76",,8.18345323741007,"percent",91,1112,"Reg formation!Q19 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","52",,4.94604316546763,"percent",55,1112,"Reg formation!Q20 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","93",,6.92446043165468,"percent",77,1112,"Reg formation!Q21 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","01",,0.719424460431655,"percent",8,1112,"Reg formation!Q23 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","03",,0.449640287769784,"percent",5,1112,"Reg formation!Q24 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","04",,1.43884892086331,"percent",16,1112,"Reg formation!Q25 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","02",,0.809352517985611,"percent",9,1112,"Reg formation!Q26 / Reg formation!Q28","recomputed",
+"share_programmes_total_by_region","region","06",,0.629496402877698,"percent",7,1112,"Reg formation!Q27 / Reg formation!Q28","recomputed",

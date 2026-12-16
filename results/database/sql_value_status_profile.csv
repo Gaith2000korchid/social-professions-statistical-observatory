@@ -1,0 +1,13 @@
+"table_name","value_status","n_cells","n_observed_zero"
+"pub_national","not_applicable",460,
+"pub_national","not_available",120,
+"pub_national","observed",3069,382
+"pub_national","suppressed",1078,
+"pub_regional","not_available",20,
+"pub_regional","observed",4078,1213
+"pub_regional","suppressed",1782,
+"pub_series","empty",3468,
+"pub_series","not_applicable",33,
+"pub_series","not_surveyed",143,
+"pub_series","observed",4105,24
+"pub_series","suppressed",32,
