@@ -28,8 +28,14 @@ kt <- function(x, caption = NULL, ...) {
 }
 
 # Figure already produced by the pipeline (results/figures), with a Quarto
-# cross-reference id (fig-<id>).
+# cross-reference id (fig-<id>). The path is written relative to the folder of
+# the document that pandoc converts (SPSO_DOC_DIR, set by render_reports.R:
+# "reports" for the native Quarto route, "reports/_knit" for the fallback),
+# because pandoc on Linux reads an absolute path as relative ("./home/...").
 fig <- function(file, caption, id, dir = c("results", "figures")) {
-  p <- normalizePath(do.call(file.path, c(list(spso_root), as.list(dir), file)), winslash = "/", mustWork = TRUE)
+  stopifnot(file.exists(do.call(file.path, c(list(spso_root), as.list(dir), file))))
+  doc_dir <- Sys.getenv("SPSO_DOC_DIR", "reports")
+  up <- paste(rep("..", length(strsplit(doc_dir, "/", fixed = TRUE)[[1]])), collapse = "/")
+  p <- paste(c(up, dir, file), collapse = "/")
   cat(sprintf("![%s](%s){#fig-%s width=85%%}\n\n", caption, p, id))
 }

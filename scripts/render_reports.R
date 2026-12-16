@@ -17,7 +17,8 @@ setwd(find_project_root())
 
 quarto <- Sys.getenv("QUARTO_PATH", unname(Sys.which("quarto")))
 if (!nzchar(quarto)) stop("Quarto not found (set QUARTO_PATH or add quarto to the PATH)", call. = FALSE)
-native <- !inherits(try(loadNamespace("rmarkdown"), silent = TRUE), "try-error")
+native <- !identical(Sys.getenv("SPSO_RENDER_ROUTE"), "knitr") &&  # SPSO_RENDER_ROUTE=knitr forces the fallback
+  !inherits(try(loadNamespace("rmarkdown"), silent = TRUE), "try-error")
 message("Quarto: ", system2(quarto, "--version", stdout = TRUE),
         " | route: ", if (native) "quarto + knitr engine" else "knitr::knit + quarto (rmarkdown unavailable)")
 
@@ -27,10 +28,12 @@ render_one <- function(name) {
   html <- file.path("reports", paste0(name, ".html"))
   unlink(html)
   if (native) {
+    Sys.setenv(SPSO_DOC_DIR = "reports")
     st <- system2(quarto, c("render", shQuote(qmd), "--to", "html"))
   } else {
     kdir <- file.path("reports", "_knit"); dir.create(kdir, showWarnings = FALSE)
     md <- file.path(kdir, paste0(name, ".md"))
+    Sys.setenv(SPSO_DOC_DIR = "reports/_knit")
     old <- setwd("reports")
     knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, error = FALSE, fig.path = file.path("_knit", paste0(name, "_files"), ""))
     ok <- try(knitr::knit(basename(qmd), output = file.path("_knit", basename(md)), encoding = "UTF-8", quiet = TRUE))
