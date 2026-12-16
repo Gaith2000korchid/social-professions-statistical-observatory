@@ -1,0 +1,30 @@
+"rule_id","category","description","pass","fail","not_evaluable","flag","n_anomaly","n_minor"
+"S01","structure","Workbook contains the 38 expected sheets",1,0,0,0,0,0
+"S02","structure","Every numeric or coded data cell is captured exactly once by the parsers",1,0,0,0,0,0
+"S03","structure","Data cells only contain numbers or the documented codes 's.', '-', 'n.d'",1,0,0,0,0,0
+"S04","structure","Harmonised keys are unique",2,0,0,0,0,0
+"N01","national_identity","Women + Men = Total (counts)",432,2,323,0,1,1
+"N02","national_identity","Sum over training years 1-3 = Total",289,0,255,0,0,0
+"N03","national_identity","Sum of interruption reasons = total of reasons",5,2,41,0,0,2
+"N04","national_identity","Total of reasons = definitive interruptions (all years)",43,2,3,0,0,2
+"N05","national_identity","Sum of legal statuses = total number of programmes",16,0,0,0,0,0
+"N06","national_identity","Sum of funding bodies = total number of fundings",29,0,35,0,0,0
+"N07","national_bound","Sub-populations do not exceed their parent population",595,1,988,0,1,0
+"N08","national_bound","New entrants + repeating students <= enrolled",64,1,127,0,1,0
+"N09","national_identity","Sum of the 15 diploma sheets = TOTAL sheet",28,2,172,0,2,0
+"N10","national_bound","Fundings + students without funding >= enrolled",30,9,25,0,9,0
+"N11","range","Rates and shares lie within [0, 100]",918,0,0,0,0,0
+"R01","regional_identity","Sum of the 13 metropolitan regions = France metropolitaine",148,0,42,0,0,0
+"R02","regional_identity","France metropolitaine + DROM = France entiere",147,0,43,0,0,0
+"R03","regional_identity","Sum of diploma columns = Total column",162,0,72,0,0,0
+"R04","regional_bound","No students/graduates where the number of programmes is 0",171,0,0,0,0,0
+"X01","cross_table","Regional 'France entiere' count = national diploma-sheet value",142,0,18,0,0,0
+"X02","cross_table","Regional female share (France entiere) = 100 * F / T from national counts (tolerance 0.06 pt)",45,1,50,0,1,0
+"X03","cross_table","Regional rate (France entiere) = national rate (tolerance 0.06 pt)",14,0,2,0,0,0
+"X04","cross_table","Sheet 'VAE totale' = full validations in the VAE block of each diploma sheet",240,0,20,0,0,0
+"X05","cross_table","Sheet 'Reg interruptions' matches national definitive (vs all) interruptions",14,0,2,0,0,0
+"P01","particularity","VAE: admissible booklets 1 exceed booklets 1 submitted",0,0,0,35,0,0
+"P02","particularity","Interruption rate above 20 %",0,0,0,5,0,0
+"P03","particularity","Rates published with heterogeneous precision (1 decimal vs full precision)",0,0,0,9,0,0
+"P04","particularity","Students enrolled in a training year beyond the normal duration of the programme",0,0,0,1,0,0
+"P05","particularity","Definitive interruptions in 2024 exceed students enrolled in 2024 (region x diploma)",0,0,0,1,0,0

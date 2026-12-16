@@ -1,0 +1,15 @@
+{
+  "source_id": "series_longues_1967_2025",
+  "publisher": "DREES",
+  "dataset_id": "492_la-formation-aux-professions-sociales",
+  "dataset_page": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/492_la-formation-aux-professions-sociales/information/",
+  "attachment_id": "la_formation_aux_professions_sociales_series_longues_1967_2025xlsx",
+  "attachment_title": "La formation aux professions sociales - Series longues (1967-2025).xlsx",
+  "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/492_la-formation-aux-professions-sociales/attachments/la_formation_aux_professions_sociales_series_longues_1967_2025xlsx",
+  "local_file": "formation_professions_sociales_series_longues_1967_2025.xlsx",
+  "downloaded_at_utc": "2026-12-16T11:36:01Z",
+  "size_bytes": 141849,
+  "sha256": "d6ff4ade7580fe38777881f9c99fc57bc8ecb7b53d82dee367fd4c9c115e14cc",
+  "sha256_matches_reference": true,
+  "r_version": "R version 4.6.2 (2026-10-29 ucrt)"
+}

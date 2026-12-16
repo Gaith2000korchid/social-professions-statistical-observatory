@@ -1,0 +1,37 @@
+"geo_code","geo_name","geo_level","item","value","share_of_france","rank_in_france","sum_of_regions","france_value"
+"11","Ile-de-France","region_metro","enrolled",9959,17.4138835460745,1,57190,57190
+"32","Hauts-de-France","region_metro","enrolled",6423,11.2309844378388,2,57190,57190
+"84","Auvergne-Rhone-Alpes","region_metro","enrolled",6292,11.0019234131841,3,57190,57190
+"76","Occitanie","region_metro","enrolled",5809,10.1573701696101,4,57190,57190
+"75","Nouvelle-Aquitaine","region_metro","enrolled",5706,9.97726875327855,5,57190,57190
+"44","Grand Est","region_metro","enrolled",4354,7.61321909424725,6,57190,57190
+"93","Provence-Alpes-Cote d'Azur","region_metro","enrolled",4301,7.52054554992131,7,57190,57190
+"53","Bretagne","region_metro","enrolled",3070,5.36807134114356,8,57190,57190
+"52","Pays de la Loire","region_metro","enrolled",2803,4.90120650463368,9,57190,57190
+"28","Normandie","region_metro","enrolled",2380,4.16156670746634,10,57190,57190
+"24","Centre-Val de Loire","region_metro","enrolled",2181,3.81360377688407,11,57190,57190
+"27","Bourgogne-Franche-Comte","region_metro","enrolled",1880,3.28728798741039,12,57190,57190
+"04","La Reunion","region_drom","enrolled",1031,1.80276272075538,13,57190,57190
+"02","Martinique","region_drom","enrolled",264,0.461619164189544,14,57190,57190
+"94","Corse","region_metro","enrolled",249,0.435390802587865,15,57190,57190
+"01","Guadeloupe","region_drom","enrolled",190,0.332225913621262,16,57190,57190
+"06","Mayotte","region_drom","enrolled",155,0.271026403217346,17,57190,57190
+"03","Guyane","region_drom","enrolled",143,0.250043713936003,18,57190,57190
+"84","Auvergne-Rhone-Alpes","region_metro","programmes_total",150,13.4892086330935,1,1112,1112
+"32","Hauts-de-France","region_metro","programmes_total",136,12.2302158273381,2,1112,1112
+"11","Ile-de-France","region_metro","programmes_total",129,11.6007194244604,3,1112,1112
+"44","Grand Est","region_metro","programmes_total",126,11.3309352517986,4,1112,1112
+"75","Nouvelle-Aquitaine","region_metro","programmes_total",109,9.80215827338129,5,1112,1112
+"76","Occitanie","region_metro","programmes_total",91,8.18345323741007,6,1112,1112
+"93","Provence-Alpes-Cote d'Azur","region_metro","programmes_total",77,6.92446043165468,7,1112,1112
+"53","Bretagne","region_metro","programmes_total",68,6.11510791366906,8,1112,1112
+"52","Pays de la Loire","region_metro","programmes_total",55,4.94604316546763,9,1112,1112
+"28","Normandie","region_metro","programmes_total",48,4.31654676258993,10,1112,1112
+"27","Bourgogne-Franche-Comte","region_metro","programmes_total",36,3.23741007194245,11,1112,1112
+"24","Centre-Val de Loire","region_metro","programmes_total",31,2.78776978417266,12,1112,1112
+"04","La Reunion","region_drom","programmes_total",16,1.43884892086331,13,1112,1112
+"94","Corse","region_metro","programmes_total",11,0.989208633093525,14,1112,1112
+"02","Martinique","region_drom","programmes_total",9,0.809352517985611,15,1112,1112
+"01","Guadeloupe","region_drom","programmes_total",8,0.719424460431655,16,1112,1112
+"06","Mayotte","region_drom","programmes_total",7,0.629496402877698,17,1112,1112
+"03","Guyane","region_drom","programmes_total",5,0.449640287769784,18,1112,1112

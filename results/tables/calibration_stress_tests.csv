@@ -1,0 +1,7 @@
+"case","outcome","detected","detail","run"
+"incompatible margins (partitions summing to 200 and 210)","not converged",TRUE,"max abs residual 20.00","definitive (R = 500, B = 50, M = 10)"
+"margins unreachable within the bounds (logit [0.9, 1.1])","not converged",TRUE,"max abs residual 426.4","definitive (R = 500, B = 50, M = 10)"
+"category without respondents","collapsed with neighbour",TRUE,"b -> a","definitive (R = 500, B = 50, M = 10)"
+"negative weights (linear calibration, extreme total)","negative weights",TRUE,"12 negative weights, min -5.71","definitive (R = 500, B = 50, M = 10)"
+"no respondents at all","error raised",TRUE,"Fewer than 3 respondents in total: no adjustment possible","definitive (R = 500, B = 50, M = 10)"
+"survey::calibrate logit, unreachable margins","condition raised",TRUE,"valeur manquante là où TRUE / FALSE est requis","definitive (R = 500, B = 50, M = 10)"

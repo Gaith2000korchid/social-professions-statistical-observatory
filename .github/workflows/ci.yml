@@ -1,0 +1,158 @@
+# Continuous integration on Linux (Ubuntu 24.04).
+# NOT YET EXECUTED ON GITHUB: written and checked locally only (the repository
+# has no remote). The first run on GitHub is the actual validation.
+#
+# Every step must succeed: a failed check fails the job (no continue-on-error).
+# Data-dependent tests run with SPSO_REQUIRE_DATA=1, so a missing input makes
+# them fail instead of being skipped, and any skipped test fails the step.
+#
+# Raw DREES files are downloaded at each run and verified by SHA-256; they are
+# never cached nor uploaded as artifacts (their redistribution licence is not
+# stated, see docs/data_reuse.md).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      # Linux binaries from Posit Package Manager (no compilation).
+      RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/__linux__/noble/latest
+      SPSO_REQUIRE_DATA: "1"
+      # Committed public outputs that the pipeline regenerates
+      PUBLIC_OUTPUTS: >-
+        results/tables/indicators_2024.csv
+        results/tables/series_annual_totals.csv
+        results/tables/series_period_changes.csv
+        results/tables/drees_reproduction.csv
+        results/quality/qc_results.csv
+        results/inventory/sheet_inventory.csv
+        results/inventory/series_longues_sheet_inventory.csv
+        results/inventory/merged_ranges.csv
+      # Committed synthetic population and phase-5 outputs (seeded, deterministic)
+      SIMULATION_OUTPUTS: >-
+        data/synthetic/synthetic_population.csv
+        data/synthetic/population_parameters.json
+        data/synthetic/synthetic_population_v2.csv
+        data/synthetic/population_v2_parameters.json
+        results/tables/sim_population_checks.csv
+        results/tables/sim_sample_checks.csv
+        results/tables/sim_design_tables.csv
+        results/tables/sim_estimates_one_sample.csv
+      # Definitive Monte Carlo results: the quick run must leave them unchanged
+      DEFINITIVE_MC: >-
+        results/metrics/monte_carlo_nonresponse.csv
+        results/metrics/monte_carlo_calibration.csv
+        results/tables/mc_integrity_checks.csv
+        results/tables/imputation_comparison.csv
+        results/tables/calibration_diagnostics.csv
+        results/tables/weights_summary.csv
+        results/tables/regional_estimation_comparison.csv
+        results/tables/regional_zero_respondent_cases.csv
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      # 1. R and renv restore
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"
+          use-public-rspm: true
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libcurl4-openssl-dev libssl-dev libxml2-dev
+      - name: Restore the renv library
+        uses: r-lib/actions/setup-renv@v2
+
+      - name: Snapshot of the committed outputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/committed"
+          for f in $PUBLIC_OUTPUTS $SIMULATION_OUTPUTS $DEFINITIVE_MC; do
+            test -f "$f" || { echo "missing committed file: $f"; exit 1; }
+            cp --parents "$f" "$RUNNER_TEMP/committed/"
+          done
+
+      # 2. Download and SHA-256 verification (fails if a file changed upstream)
+      - name: Download and verify raw files
+        run: Rscript scripts/01_download_raw.R
+
+      # 3. Inventory, import and harmonisation; 4. quality checks
+      - name: Inventory of the workbooks
+        run: Rscript scripts/02_inventory_workbook.R
+      - name: Import, harmonisation and quality checks
+        run: Rscript scripts/03_harmonise_and_check.R
+      - name: Data dictionaries
+        run: Rscript scripts/04_build_documentation.R
+      - name: Public-data analysis (indicators, DREES reproduction)
+        run: Rscript scripts/run_public_analysis.R
+      - name: Rebuilt public outputs match the committed ones
+        run: Rscript ci/compare_outputs.R "$RUNNER_TEMP/committed" $PUBLIC_OUTPUTS
+
+      # 5. Statistical tests (all test files except the database ones)
+      - name: Statistical tests
+        env:
+          SPSO_TEST_FILTER: database
+          SPSO_TEST_INVERT: "1"
+        run: Rscript scripts/run_tests.R
+
+      # 6. Phase-5 simulation and quick Monte Carlo (outputs in results/fast/)
+      - name: Phase 5 simulation
+        run: Rscript scripts/run_simulation.R
+      - name: Quick Monte Carlo (SPSO_FAST=1)
+        env:
+          SPSO_FAST: "1"
+        run: Rscript scripts/run_nonresponse_calibration.R
+      - name: Integrity of the quick Monte Carlo (expected keys, duplicates, failures)
+        env:
+          SPSO_FAST: "1"
+        run: Rscript scripts/verify_monte_carlo.R
+      - name: Synthetic outputs reproduced, definitive Monte Carlo untouched
+        run: Rscript ci/compare_outputs.R "$RUNNER_TEMP/committed" $SIMULATION_OUTPUTS $DEFINITIVE_MC
+
+      # 7. SQLite build and validation (requires the committed integrity checks)
+      - name: Build and validate the SQLite database
+        run: Rscript scripts/build_database.R
+
+      # 8. Integration tests
+      - name: Integration tests (database)
+        env:
+          SPSO_TEST_FILTER: database
+        run: Rscript scripts/run_tests.R
+      - name: Internal xlsx reader vs readxl
+        run: |
+          Rscript -e 'renv::install("readxl", prompt = FALSE)'
+          Rscript ci/compare_readxl.R
+
+      # 9. Quarto reports
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+      - name: Render the reports
+        run: Rscript scripts/render_reports.R
+
+      # Derived outputs only: no raw file, no harmonised copy of the DREES tables
+      - name: Upload reports and check outputs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: spso-outputs
+          path: |
+            reports/*.html
+            reports/render_checks.csv
+            results/database/*.csv
+            results/quality/test_summary.csv
+            results/quality/xlsx_reader_vs_readxl.csv
+            results/fast/
+          if-no-files-found: warn

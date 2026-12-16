@@ -1,0 +1,6 @@
+# CI-only helpers (readxl comparison): readxl is installed by the CI job and
+# deliberately not recorded in renv.lock (its DLL is blocked on Windows).
+ci/
+# Data and outputs hold no R code: not scanned for dependencies.
+data/
+results/

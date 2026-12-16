@@ -1,0 +1,501 @@
+---
+title: "Non-réponse, imputation et calage : étude par simulation sur une population synthétique"
+subtitle: "Observatoire statistique des professions sociales (projet de démonstration)"
+date: today
+lang: fr
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    html-math-method: mathml
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+source("_common.R")
+pv <- rd("results", "tables", "population_versions.csv")
+p5 <- rd("results", "metrics", "sim_monte_carlo.csv")
+scn <- rd("results", "tables", "nonresponse_scenarios.csv")
+mnr <- rd("results", "metrics", "monte_carlo_nonresponse.csv")
+mca <- rd("results", "metrics", "monte_carlo_calibration.csv")
+imp <- rd("results", "tables", "imputation_comparison.csv")
+wts <- rd("results", "tables", "weights_summary.csv")
+cdg <- rd("results", "tables", "calibration_diagnostics.csv")
+xck <- rd("results", "tables", "calibration_crosscheck.csv")
+reg <- rd("results", "tables", "regional_estimation_comparison.csv")
+stress <- rd("results", "tables", "calibration_stress_tests.csv")
+integ <- rd("results", "tables", "mc_integrity_checks.csv")
+zero <- rd("results", "tables", "regional_zero_respondent_cases.csv")
+mc <- rbind(mnr[, intersect(names(mnr), names(mca))], mca[, intersect(names(mnr), names(mca))])
+mc <- mc[!duplicated(mc[, c("scenario", "method", "target")]), ]
+run_label <- unique(mc$run)
+sc_order <- c(paste0("MCAR_", c(0.1, 0.25, 0.4)), paste0("MAR_", c(0.1, 0.25, 0.4)), paste0("MNAR_", c(0.1, 0.25, 0.4)))
+sc_lab <- function(s) ifelse(s == "FULL_RESPONSE", "réponse complète",
+                              paste0(sub("_.*", "", s), " ", 100 * suppressWarnings(as.numeric(sub(".*_", "", s))), " %"))  # no-break space before %
+m_order <- c("naive", "design", "classes", "logistic", "pscore", "oracle", "poststrat", "raking", "linear", "logit",
+             "linear_aux_mid", "linear_aux_low", "linear_status_known")
+piv <- function(d, value, methods, digits = 2, scenarios = sc_order) {
+  d <- d[d$scenario %in% scenarios & d$method %in% methods, ]
+  m <- tapply(d[[value]], list(factor(d$method, methods), factor(d$scenario, scenarios)), function(v) v[1])
+  out <- data.frame(Méthode = rownames(m), apply(m, 2, fmt, digits = digits), check.names = FALSE)
+  names(out)[-1] <- sc_lab(colnames(m))
+  out[rowSums(!is.na(m)) > 0, ]
+}
+tot <- mc[mc$target == "total_enrolled", ]
+full <- tot[tot$scenario == "FULL_RESPONSE", ]
+ig <- function(check) integ$value[integ$check == check]
+```
+
+::: {.callout-important}
+**Nature des données.** Tous les résultats de ce rapport portent sur une
+population **synthétique** de formations, construite pour reproduire les
+marges publiées par la DREES. Aucun établissement réel n'y figure. Les
+mécanismes de non-réponse sont **simulés** avec des paramètres choisis. Cette
+étude **ne reproduit pas** la méthodologie officielle de redressement de la
+DREES : l'enquête Écoles est exhaustive, et son traitement de la non-réponse
+n'est pas décrit dans les fichiers publics. Aucune de ces méthodes n'est
+appliquée aux tableaux réels, ni a fortiori aux cellules couvertes par le
+secret statistique.
+
+Résultats : exécution « `r run_label` ».
+:::
+
+# Objectifs
+
+L'étude compare, à vérité connue, des méthodes de traitement de la
+non-réponse totale et partielle. Elle mesure le biais, la RMSE, la
+couverture des intervalles et le comportement des poids :
+
+1. pondération par l'inverse des probabilités d'inclusion (HT, Hájek) ;
+2. correction de la non-réponse totale (classes de réponse, modèle
+   logistique, scores de propension) ;
+3. imputation de la non-réponse partielle (simple et multiple) ;
+4. calage sur marges (post-stratification, raking, calage linéaire et logit) ;
+5. estimation de la variance par bootstrap rééchelonné.
+
+# Population synthétique
+
+L'unité est la formation (un diplôme dispensé par un établissement). La
+population comprend N = 1 112 formations, soit le nombre de formations
+publié. Les effectifs de chaque cellule région × diplôme sont égaux aux
+valeurs publiées, et les autres variables sont tirées autour des taux
+publiés par diplôme.
+
+```{r}
+#| label: tbl-pop
+kt(data.frame(Version = pv$version, Établissements = pv$n_establishments, `Statut mixte` = pv$n_mixed_status,
+              Auxiliaire = pv$auxiliary, `Corrélation avec y` = fmt(pv$cor_pearson, 3),
+              `Contrôles réussis` = paste(pv$checks_passed, pv$checks_total, sep = "/"), check.names = FALSE),
+   caption = "Versions de la population synthétique et auxiliaires (population_versions.csv)")
+```
+
+Dans la version 2, utilisée pour les phases 6 et 7, chaque établissement a
+un statut juridique unique. Elle dispose de trois auxiliaires de qualité
+décroissante, qui jouent le rôle de l'effectif de l'année précédente.
+
+**Construction des auxiliaires (point d'attention).** Dans la simulation,
+l'auxiliaire est généré **à partir de l'effectif courant** :
+$\text{prev}_k = \operatorname{round}\big(y_k / (1 + g_d)\, e^{\varepsilon_k}\big)$,
+où $g_d$ est l'évolution 2023-2024 publiée pour le diplôme et
+$\varepsilon_k \sim N(0 ; 0{,}12^2)$. Les versions `_mid` et `_low`
+utilisent un bruit lognormal de moyenne 1, d'écart-type 0,38 et 1,00. La
+classe de taille (`size_class`, seuils 20, 60 et 150) est découpée sur
+`enrolled_prev`. Les variables du cadre sont donc **corrélées à la cible
+par construction**, et le degré de cette corrélation est un paramètre de
+l'expérience. Dans une enquête réelle, elles proviendraient de la vague
+précédente et seraient connues avant la collecte : seule leur relation
+avec l'effectif courant est ici supposée. La variable d'intérêt `enrolled`
+n'entre jamais dans un estimateur ni dans une marge de calage (contrôles
+`assert_no_leak` et `margin_spec`).
+
+# Plans de sondage
+
+- Sondage aléatoire simple sans remise (SAS) : $\pi_k = n/N$.
+- SAS stratifié par diplôme (H = 15) : $\pi_k = n_h/N_h$, avec une
+  allocation proportionnelle, de Neyman sur l'auxiliaire, ou égale.
+
+Pour les phases 6 et 7, le plan est un SAS stratifié avec allocation
+proportionnelle, n = 300.
+
+# Estimateurs de Horvitz-Thompson et de Hájek
+
+$$\hat t_{HT} = \sum_{k \in s} \frac{y_k}{\pi_k}, \qquad
+\hat V(\hat t_{HT}) = \sum_h N_h^2 \left(1 - f_h\right) \frac{s^2_{y,h}}{n_h}, \qquad
+\hat{\bar y}_{H} = \frac{\sum_{s} w_k y_k}{\sum_{s} w_k}.$$
+
+Les ratios (part des femmes, taux de réussite) sont linéarisés par
+$z_k = (y_k - \hat R x_k)/\hat t_x$.
+
+```{r}
+#| label: tbl-phase5
+x <- p5[p5$label %in% c("Total enrolment", "Share of women among students"), ]
+kt(data.frame(Plan = x$design, Cible = x$label, `Biais relatif (%)` = fmt(x$relative_bias_pct, 2),
+              `CV (%)` = fmt(x$cv_pct, 1), `Var. estimée / var. empirique` = fmt(x$variance_ratio, 3),
+              `Couverture 95 %` = fmt(x$ci95_coverage, 3), check.names = FALSE),
+   caption = sprintf("Phase 5 sans non-réponse : %s échantillons de taille %s (sim_monte_carlo.csv)",
+                     fmt(x$replicates[1]), x$n[1]))
+```
+
+Sans non-réponse, l'estimateur HT est sans biais par construction du plan
+(propriété théorique). La simulation est cohérente avec cette propriété :
+les biais empiriques restent dans l'erreur Monte-Carlo, les rapports de
+variances sont proches de 1 et les couvertures proches de 0,95. Cette référence permet de juger les phases
+suivantes.
+
+# Mécanismes de non-réponse : MCAR, MAR, MNAR
+
+La propension de réponse vaut $\operatorname{logit} p_i = a + \eta_i$, où
+$a$ est calibré pour obtenir un taux de non-réponse de 10, 25 ou 40 %.
+
+| Mécanisme | $\eta_i$ | Information nécessaire |
+|---|---|---|
+| MCAR | 0 | aucune |
+| MAR | $0{,}8\, z(\log(1+\text{prev})) - 0{,}8\,\text{DROM}$ | cadre seulement |
+| MNAR | $\eta_i^{\text{MAR}} + 1{,}0\, z(g_i) - 0{,}7\, z(\tau_i) + 0{,}5\, z(f_i)$ | valeurs courantes non observées |
+
+: Mécanismes de non-réponse totale. $z(\cdot)$ : variable centrée réduite ; prev : effectif de l'année précédente (cadre) ; $g_i$ : croissance de l'effectif ; $\tau_i$ : taux d'interruption ; $f_i$ : part de femmes.
+
+```{r}
+#| label: tbl-scen
+s <- scn[scn$level == "unit", ]
+kt(data.frame(Scénario = sc_lab(s$scenario), `Taux de réponse moyen (MC)` = fmt(s$mc_mean_response_rate, 3),
+              `Propension min` = fmt(s$min_propensity, 3), `Propension max` = fmt(s$max_propensity, 3),
+              `Répondants min` = s$mc_min_respondents, check.names = FALSE),
+   caption = "Scénarios de non-réponse totale (nonresponse_scenarios.csv)")
+```
+
+Les tirages reposent sur des uniformes communes à tous les mécanismes et à
+toutes les méthodes d'une même réplication (plan apparié) : les
+comparaisons entre méthodes sont donc plus précises qu'avec des tirages
+indépendants.
+
+# Imputation de la non-réponse partielle
+
+L'imputation est évaluée sur des scénarios où seule la non-réponse
+partielle intervient, afin d'isoler son effet. Les méthodes comparées sont
+les suivantes : cas complets sans repondération (`cc_unadjusted`), cas
+complets repondérés par diplôme (`cc`), imputation par le ratio moyen ou
+médian, ratio par classe, hot-deck aléatoire dans la classe, et imputation
+multiple par bootstrap bayésien approché (ABB, M = 10) combinée par les
+règles de Rubin :
+
+$$\bar q = \frac{1}{M}\sum_m \hat q_m,\quad T = \bar U + \left(1 + \frac1M\right)B,\quad
+\nu = (M-1)\left(1 + \frac{1}{r}\right)^2,\ r = \frac{(1 + 1/M)B}{\bar U}.$$
+
+```{r}
+#| label: tbl-imp
+im <- imp[imp$target == "women_share", ]
+im_m <- c("cc_unadjusted", "cc", "mean_ratio", "median_ratio", "class_ratio", "hotdeck", "mi_abb")
+kt(piv(im, "relative_bias_pct", im_m), caption = "Imputation : biais relatif (%) de la part des femmes, par scénario de non-réponse partielle")
+kt(piv(im, "coverage", im_m, 3), caption = "Imputation : couverture des IC à 95 % de la part des femmes")
+```
+
+```{r}
+#| label: tbl-imp-tot
+kt(piv(imp[imp$target == "year1_share", ], "relative_bias_pct", im_m),
+   caption = "Imputation : biais relatif (%) de la part des inscrits en 1re année")
+```
+
+```{r}
+y1 <- imp[imp$target == "year1_share", ]
+gv <- function(m, s, v = "relative_bias_pct") y1[[v]][y1$method == m & y1$scenario == s]
+```
+
+Sous MCAR, toutes les méthodes sont pratiquement sans biais, sauf
+l'imputation par le ratio **médian**. Celle-ci remplace la moyenne des taux
+par leur médiane, ce qui crée un biais même sans mécanisme informatif (part
+de 1re année : `r fmt(gv("median_ratio", "MCAR_0.25"), 1)` % à 25 % de
+non-réponse MCAR). Sous MAR, la non-réponse dépend de la taille. Les cas
+complets **sans repondération** (`cc_unadjusted`) et le ratio global sont
+alors biaisés (`r fmt(gv("cc_unadjusted", "MAR_0.25"), 1)` % pour la part de
+1re année à 25 %). La repondération par diplôme (`cc`) et l'imputation par
+classe ramènent ce biais à `r fmt(gv("cc", "MAR_0.25"), 2)` % et
+`r fmt(gv("class_ratio", "MAR_0.25"), 2)` %. Sous MNAR, la non-réponse
+dépend de la valeur elle-même. Les méthodes fondées sur les donneurs de la même classe
+supposent la non-réponse ignorable dans la classe et ne corrigent pas un
+mécanisme MNAR. L'ABB tire les donneurs sans tenir compte des poids alors
+que l'analyse est pondérée : les modèles d'imputation et d'analyse ne sont
+pas congénères (Meng, 1994). La variance de Rubin peut alors être biaisée
+dans les deux sens. Elle est utilisée ici comme approximation standard,
+pas comme estimateur validé.
+
+# Correction de la non-réponse totale
+
+Les poids corrigés valent $w^{nr}_i = d_i\, a_i$ pour les répondants (0
+sinon). Seules les informations du cadre et l'indicateur de réponse sont
+utilisées :
+
+- `naive` : les répondants sont traités comme un SAS de la population ;
+- `design` : aucune correction ;
+- `classes` : $a_i$ = inverse du taux de réponse pondéré dans la classe
+  DROM × taille ;
+- `logistic` : $a_i = 1/\max(\hat p_i, 0{,}05)$, avec un modèle logistique
+  pondéré ;
+- `pscore` : correction par quintiles de $\hat p_i$ ;
+- `oracle` : vraies propensions, **référence inapplicable en pratique**.
+
+```{r}
+#| label: tbl-nr-bias
+kt(piv(tot, "relative_bias_pct", m_order[1:6]),
+   caption = "Biais relatif (%) du total des inscrits : corrections de la non-réponse totale")
+```
+
+# Post-stratification, raking, calage linéaire et logit
+
+Les poids finaux $w_i = w^{nr}_i\, g_i$ vérifient
+$\sum_{r} w_i \mathbf x_i = \mathbf t_x$, avec $g_i = F(\mathbf x_i^\top
+\boldsymbol\lambda)$ : $F(u) = 1+u$ (linéaire), $e^u$ (raking), logit borné
+à $[0{,}4 ;\, 2{,}5]$ (Deville et Särndal, 1992). Les marges sont prises dans
+le cadre : formations par diplôme et par groupe régional, total de
+`enrolled_prev`. Aucune variable d'intérêt ne sert de marge, ce que le
+code vérifie.
+
+```{r}
+#| label: tbl-cal-bias
+cal_m <- c("classes", "poststrat", "raking", "linear", "logit")
+kt(piv(tot, "relative_bias_pct", cal_m), caption = "Biais relatif (%) du total des inscrits : calage")
+kt(piv(tot, "relative_rmse_pct", c(m_order[1:6], cal_m[-1])),
+   caption = "RMSE relative (%) du total des inscrits, toutes méthodes")
+```
+
+```{r}
+#| results: asis
+fig("F16_bias_by_mechanism.png", "Biais relatif du total des inscrits selon le mécanisme et le taux de non-réponse", "bias")
+fig("F17_rmse_by_method.png", "RMSE relative par méthode", "rmse")
+```
+
+Les auxiliaires du cadre (taille passée, DROM) portent toute l'information
+du mécanisme MAR simulé, qui dépend précisément de `enrolled_prev` : c'est
+une configuration favorable. Avec le calage linéaire sur le total de
+`enrolled_prev`, le biais empirique n'est pas distinguable de zéro, compte
+tenu de l'erreur Monte-Carlo (@fig-bias). C'est un constat empirique
+dans cette configuration, pas une preuve d'absence de biais. Sous MNAR, un biais
+résiduel subsiste pour toutes les méthodes fondées sur le cadre, et il
+croît avec le taux de non-réponse. Seul l'oracle, inapplicable, le
+supprime.
+
+# Monte-Carlo : biais, variance, RMSE et couverture
+
+Pour chaque scénario et chaque méthode, on dispose de R = 500 réplications.
+Les indicateurs calculés sont les suivants :
+$\text{biais} = \bar{\hat\theta} - \theta$ ;
+$\text{RMSE} = \sqrt{\text{biais}^2 + V_{MC}}$ ;
+la couverture de $\hat\theta \pm 1{,}96\,\widehat{se}$ ;
+et les erreurs Monte-Carlo
+$se(\text{biais}) = \sqrt{V_{MC}/R}$ et
+$se(\text{couverture}) = \sqrt{c(1-c)/R}$.
+La variance est estimée par un bootstrap rééchelonné de Rao-Wu-Yue
+(B = 50). La correction de non-réponse et le calage sont refaits dans
+chaque réplication.
+
+```{r}
+#| label: tbl-cov
+cov_m <- c("classes", "logistic", "oracle", "poststrat", "raking", "linear", "logit")
+tot_c <- tot; tot_c$coverage[tot_c$n_with_variance < 100] <- NA
+kt(piv(tot_c, "coverage", cov_m, 3),
+   caption = "Couverture empirique des IC à 95 % du total des inscrits (logit omis : moins de 100 réplications avec variance par scénario, couverture non interprétable)")
+kt(piv(tot, "mc_se_coverage", cov_m, 3), caption = "Erreur Monte-Carlo de la couverture")
+kt(piv(tot, "variance_ratio", cov_m, 2), caption = "Variance estimée moyenne / variance empirique")
+kt(piv(tot, "n_with_variance", cov_m, 0), caption = "Nombre de réplications disposant d'une variance (sur 500)")
+```
+
+```{r}
+#| results: asis
+fig("F18_coverage_by_method.png", "Couverture des intervalles à 95 % par méthode", "coverage")
+```
+
+```{r}
+rng <- function(m, v, s = sc_order[1:6]) { z <- tot[[v]][tot$method == m & tot$scenario %in% s]; paste(fmt(min(z), 2), "à", fmt(max(z), 2)) }
+```
+
+En réponse complète, la couverture du total est de `r fmt(full$coverage[1], 3)` et le
+rapport de variances de `r fmt(full$variance_ratio[1], 2)`. Une fois la non-réponse
+introduite, la plupart des estimateurs corrigés ont des couvertures
+inférieures à 0,95 et des rapports de variances inférieurs à 1, même quand
+leur biais est négligeable. Sous MCAR et MAR, ce rapport va de
+`r rng("linear", "variance_ratio")` pour le calage linéaire, dont la variance
+est dominée par la phase de réponse, et de `r rng("raking", "variance_ratio")`
+pour le raking. Le score de propension par quintiles fait exception
+(`r rng("pscore", "variance_ratio")`). C'est la
+conséquence attendue d'une limite identifiée : le bootstrap applique la
+correction de population finie $1 - f_h$ à la phase de réponse.
+La composante de variance due à la non-réponse est donc sous-représentée
+d'environ $f_h$ (27 % ici), et ignorée dans une strate exhaustive.
+**Ces variances ne sont pas validées.** Les résultats n'ont pas été
+modifiés pour approcher 0,95. Sous MNAR, la faible couverture s'explique
+surtout par le biais.
+
+Le calage logit borné échoue sur certaines réplications : une
+réplication bootstrap dont le calage n'atteint pas les marges prive la
+réplication principale de variance. Sa couverture est donc **conditionnelle**
+aux réplications calables et n'est pas comparable à celle des autres
+méthodes.
+
+# Poids et convergence
+
+```{r}
+#| label: tbl-cdiag
+a <- do.call(rbind, lapply(split(cdg, cdg$method), function(d) data.frame(
+  Méthode = d$method[1], Exécutions = sum(d$n_runs), Échecs = sum(d$n_failed),
+  `Convergence min` = fmt(min(d$share_converged, na.rm = TRUE), 3),
+  `Résidu max des marges` = { r <- suppressWarnings(max(d$max_margin_rel_residual, na.rm = TRUE)); if (is.finite(r)) formatC(r, format = "e", digits = 1) else "sans marges" },
+  `Réplic. sans variance` = if ("n_runs_without_variance" %in% names(d)) sum(d$n_runs_without_variance, na.rm = TRUE) else NA,
+  `g min` = fmt(min(d$g_min, na.rm = TRUE), 2), `g max` = fmt(max(d$g_max, na.rm = TRUE), 2),
+  `Poids négatifs` = sum(d$total_negative_weights, na.rm = TRUE), check.names = FALSE)))
+kt(a, caption = "Diagnostics de calage, cumulés sur les 9 scénarios (calibration_diagnostics.csv)")
+```
+
+```{r}
+#| label: tbl-weights
+w <- wts[wts$scenario == "MAR_0.25", ]
+w <- w[order(match(w$method, m_order)), ]
+kt(data.frame(Méthode = w$method, `n répondants` = fmt(w$mean_n_respondents, 0), `Poids min` = fmt(w$min_weight, 2),
+              `Poids max` = fmt(w$max_weight, 2), `CV moyen` = fmt(w$mean_cv, 3), `n effectif` = fmt(w$mean_n_eff, 1),
+              `Deff Kish` = fmt(w$mean_deff_kish, 3), `Poids extrêmes (moy.)` = fmt(w$mean_extreme_weights, 2),
+              `Poids négatifs` = w$total_negative_weights, check.names = FALSE),
+   caption = "Poids : scénario MAR 25 % (weights_summary.csv ; n effectif = (Σw)²/Σw², Deff de Kish = 1 + CV²)")
+```
+
+```{r}
+#| results: asis
+fig("F15_weights_before_after.png", "Distribution des poids avant et après correction et calage", "weights")
+fig("F19_calibration_residuals.png", "Résidus relatifs maximaux des marges après calage", "residuals")
+```
+
+```{r}
+#| label: tbl-xcheck
+kt(data.frame(Comparaison = c("survey vs implémentation manuelle", "survey vs icarus"),
+              `Écart absolu max des poids` = formatC(c(max(xck$max_abs_diff_survey_manual, na.rm = TRUE),
+                                                      max(xck$max_abs_diff_survey_icarus, na.rm = TRUE)), format = "e", digits = 2),
+              `Cas comparés` = nrow(xck),
+              `Échecs survey` = sum(xck$survey_status != "ok"), `Non-convergence manuelle` = sum(!as.logical(xck$manual_converged), na.rm = TRUE),
+              check.names = FALSE),
+   caption = "Vérification croisée des poids calés (calibration_crosscheck.csv)")
+oc <- c(`not converged` = "non-convergence", `collapsed with neighbour` = "fusion avec la modalité voisine",
+        `negative weights` = "poids négatifs", `error raised` = "erreur levée", `condition raised` = "condition levée")
+kt(data.frame(Cas = stress$case, Résultat = ifelse(is.na(oc[stress$outcome]), stress$outcome, oc[stress$outcome]),
+              Détecté = ifelse(as.logical(stress$detected), "oui", "non"), Détail = stress$detail),
+   caption = "Cas limites de calage (calibration_stress_tests.csv ; libellés des cas en anglais, tels qu'écrits par le script)")
+```
+
+# Sensibilité à la qualité des auxiliaires
+
+```{r}
+#| label: tbl-aux
+aux_m <- c("linear", "linear_aux_mid", "linear_aux_low")
+kt(piv(tot, "relative_bias_pct", aux_m), caption = "Biais relatif (%) selon l'auxiliaire (corrélations 0,98 / 0,89 / 0,60)")
+kt(piv(tot, "relative_rmse_pct", aux_m), caption = "RMSE relative (%) selon l'auxiliaire")
+```
+
+```{r}
+#| results: asis
+fig("F21_auxiliary_sensitivity.png", "Sensibilité du calage à la corrélation de l'auxiliaire", "aux")
+```
+
+Le gain du calage dépend directement de la corrélation entre l'auxiliaire
+et la variable d'intérêt. Avec l'auxiliaire faible (r ≈ 0,6), la RMSE se
+rapproche de celle de la seule correction par classes.
+
+Sous MNAR, les auxiliaires bruités donnent un biais plus faible que
+l'auxiliaire principal (`r fmt(tot$relative_bias_pct[tot$method == "linear_aux_mid" & tot$scenario == "MNAR_0.4"], 2)` %
+contre `r fmt(tot$relative_bias_pct[tot$method == "linear" & tot$scenario == "MNAR_0.4"], 2)` %
+à 40 %). Il ne faut pas y voir un avantage général. Par construction, le terme
+« croissance » du mécanisme MNAR vaut
+$\log\frac{1 + y_k}{1 + \text{prev}_k} \approx \log(1 + g_d) - \varepsilon_k$ :
+c'est, au signe près, le bruit de l'auxiliaire principal. La sélection
+MNAR porte donc en partie sur l'écart entre `enrolled_prev` et l'effectif
+courant, et le calage sur `enrolled_prev` la répercute directement, ce que
+les auxiliaires `_mid` et `_low`, dont le bruit est indépendant, font
+moins. Ce résultat est un artefact de la construction de la simulation.
+
+# Estimations territoriales
+
+Les totaux régionaux sont estimés pour **11 groupes régionaux
+expérimentaux** définis a priori (plusieurs petites régions regroupées, les
+cinq DROM ensemble), et non pour les 18 régions administratives.
+
+```{r}
+#| label: tbl-reg
+r <- reg[reg$method == "linear" & reg$scenario %in% c("MAR_0.25", "MAR_0.4"), ]
+r <- r[order(r$region_group, r$scenario), ]
+kt(data.frame(Groupe = r$region_group, Régions = r$administrative_regions, Scénario = sc_lab(r$scenario),
+              Vérité = fmt(r$truth), `Biais relatif (%)` = fmt(r$relative_bias_pct, 1),
+              `RMSE relative (%)` = fmt(r$relative_rmse_pct, 1), Couverture = fmt(r$coverage, 3), check.names = FALSE),
+   caption = "Totaux régionaux, calage linéaire, MAR 25 % et 40 %")
+```
+
+```{r}
+#| label: tbl-zero
+zc <- if (nrow(zero)) aggregate(method ~ scenario + region_group + replicate, data = zero, FUN = length) else zero
+kt(if (nrow(zero)) data.frame(Scénario = sc_lab(zc$scenario), Groupe = zc$region_group, Réplication = zc$replicate,
+                              `Méthodes concernées` = zc$method, check.names = FALSE)
+   else data.frame(Résultat = "aucun cas"),
+   caption = "Réplications où un groupe régional n'a aucun répondant (estimation algorithmique 0)")
+```
+
+Lorsqu'un groupe n'a aucun répondant, l'estimation vaut 0 par construction,
+car aucun poids ne porte sur le groupe. **Cette valeur n'est pas une preuve
+d'absence d'inscrits** : la vérité est strictement positive. L'intervalle
+bootstrap associé est dégénéré ([0 ; 0]) et **ne doit pas être présenté
+comme fiable**. Ces cas sont comptés comme des non-couvertures et
+listés ci-dessus. En pratique, une telle estimation devrait être
+supprimée, ou fusionnée avec un domaine voisin, plutôt que publiée.
+
+```{r}
+#| results: asis
+fig("F20_regional_comparison.png", "Erreur relative des totaux des groupes régionaux", "regional")
+```
+
+# Contrôles d'intégrité de la simulation
+
+```{r}
+#| label: tbl-integ
+kt(integ[, c("check", "value", "expected", "status")], caption = "Contrôles de la simulation définitive (mc_integrity_checks.csv)",
+   col.names = c("Contrôle", "Valeur", "Attendu", "Statut"))
+```
+
+# Limites
+
+- La population et les mécanismes sont synthétiques : les conclusions portent
+  sur le comportement des méthodes sous ces hypothèses, pas sur les données
+  de la DREES.
+- Les variances par bootstrap ne sont pas validées : la composante de
+  non-réponse est sous-représentée. Une réplication en deux phases reste à
+  implémenter.
+- Le modèle logistique MAR contient les vraies variables du mécanisme, ce
+  qui le favorise.
+- La couverture du calage logit est conditionnelle aux réplications calables.
+- L'ABB avec les règles de Rubin est une approximation : donneurs non
+  pondérés, MAR supposé dans la classe, M = 10.
+- Les estimations régionales concernent des groupes expérimentaux ; un
+  groupe sans répondant donne une estimation nulle non informative.
+- La non-réponse totale et la non-réponse partielle ne sont pas combinées
+  dans le Monte-Carlo.
+- mice n'a pas pu être chargé : il n'a pas été utilisé.
+
+# Conclusion et perspectives
+
+```{r}
+neg <- sum(cdg$total_negative_weights[cdg$method == "linear"], na.rm = TRUE)
+lfail <- sum(cdg$n_failed[cdg$method == "logit"])
+```
+
+Sous le mécanisme MAR simulé, qui dépend de l'auxiliaire de calage, le
+calage linéaire sur un auxiliaire fortement corrélé donne un biais
+empirique non distinguable de zéro et réduit fortement la RMSE. Sous MNAR, aucune
+méthode fondée sur le cadre ne supprime le biais, qui croît avec le taux de
+non-réponse. Le calage logit borné évite les poids négatifs du calage
+linéaire (`r neg` poids négatifs cumulés sur 4 500 exécutions du calage
+linéaire), mais il échoue sur `r lfail` exécutions et n'a presque jamais de
+variance bootstrap. Les intervalles sont trop étroits
+dès qu'il y a de la non-réponse : la prochaine étape méthodologique est un
+estimateur de variance en deux phases. Les autres perspectives sont une
+comparaison avec mice sous Linux, la non-réponse combinée (totale et
+partielle) et une analyse de sensibilité MNAR (modèles de sélection ou
+*pattern-mixture*).

@@ -1,0 +1,72 @@
+"rule_id","source_sheet","scope","cells","observed","expected","difference","status","classification","comment"
+"N01","DEAES","DEAES / enrolled_new_recent_bac / all / 1","DEAES!D26;DEAES!E26;total=DEAES!F26",122,123,-1,"fail","minor_discrepancy",
+"N01","DEEJE","DEEJE / parcoursup_applicants / all / 1","DEEJE!D73;DEEJE!E73;total=DEEJE!F73",0,12269,-12269,"fail","anomaly",
+"N03","TOTAL","ALL / F","TOTAL!D56;TOTAL!D51;TOTAL!D57;TOTAL!D55;TOTAL!D53;TOTAL!D58;TOTAL!D54;TOTAL!D52;TOTAL!D59;total=TOTAL!D60",3332,3333,-1,"fail","minor_discrepancy",
+"N03","TOTAL","ALL / M","TOTAL!E56;TOTAL!E51;TOTAL!E57;TOTAL!E55;TOTAL!E53;TOTAL!E58;TOTAL!E54;TOTAL!E52;TOTAL!E59;total=TOTAL!E60",898,897,1,"fail","minor_discrepancy",
+"N04","TOTAL","ALL / F","TOTAL!D60;total=TOTAL!D46",3333,3332,1,"fail","minor_discrepancy",
+"N04","TOTAL","ALL / M","TOTAL!E60;total=TOTAL!E46",897,898,-1,"fail","minor_discrepancy",
+"N07","DEMF","enrolled_new <= enrolled : DEMF / M / 1","DEMF!E25;DEMF!E9",15,13,2,"fail","anomaly",
+"N08","DEEJE","DEEJE / T / 1","DEEJE!F25;DEEJE!F21;DEEJE!F9",2432,2428,4,"fail","anomaly",
+"N09","TOTAL","parcoursup_applicants / F / all / 1","DEETS!D73;DEES!D73;DEEJE!D73;DEASS!D73;total=TOTAL!D73",28200,39884,-11684,"fail","anomaly",
+"N09","TOTAL","parcoursup_applicants / M / all / 1","DEETS!E73;DEES!E73;DEEJE!E73;DEASS!E73;total=TOTAL!E73",4332,4917,-585,"fail","anomaly",
+"N10","CAFDES","CAFDES / 1","CAFDES!D90;CAFDES!D91;CAFDES!F9",287,288,-1,"fail","anomaly",
+"N10","CAFDES","CAFDES / 2","CAFDES!E90;CAFDES!E91;CAFDES!F10",399,439,-40,"fail","anomaly",
+"N10","CAFDES","CAFDES / ALL","CAFDES!G90;CAFDES!G91;CAFDES!F12",839,865,-26,"fail","anomaly",
+"N10","DEAES","DEAES / 1","DEAES!D90;DEAES!D91;DEAES!F9",7722,7728,-6,"fail","anomaly",
+"N10","DEIS","DEIS / 3","DEIS!F90;DEIS!F91;DEIS!F11",93,95,-2,"fail","anomaly",
+"N10","DEME","DEME / 2","DEME!E90;DEME!E91;DEME!F10",2896,2948,-52,"fail","anomaly",
+"N10","DEME","DEME / ALL","DEME!G90;DEME!G91;DEME!F12",6183,6300,-117,"fail","anomaly",
+"N10","DEMF","DEMF / 1","DEMF!D90;DEMF!D91;DEMF!F9",113,120,-7,"fail","anomaly",
+"N10","DEMF","DEMF / ALL","DEMF!G90;DEMF!G91;DEMF!F12",281,307,-26,"fail","anomaly",
+"X02","Reg présentées F (%)","DEME / candidates_exam_standard","Reg présentées F (%)!E23;DEME!D63/F63",75.0456037942357,74.4871316672883,0.558472126947365,"fail","anomaly",
+"P01","CAFERUIS","CAFERUIS / 02","CAFERUIS!E112;CAFERUIS!D112",21,20,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","CAFERUIS","CAFERUIS / 03","CAFERUIS!E111;CAFERUIS!D111",9,7,2,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","CAFERUIS","CAFERUIS / 24","CAFERUIS!E99;CAFERUIS!D99",40,26,14,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","CAFERUIS","CAFERUIS / 44","CAFERUIS!E101;CAFERUIS!D101",71,61,10,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","CAFERUIS","CAFERUIS / 52","CAFERUIS!E107;CAFERUIS!D107",37,36,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","CAFERUIS","CAFERUIS / 75","CAFERUIS!E105;CAFERUIS!D105",92,86,6,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 02","DEAES!E112;DEAES!D112",58,52,6,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 04","DEAES!E114;DEAES!D114",92,87,5,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 06","DEAES!E113;DEAES!D113",2,1,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 11","DEAES!E103;DEAES!D103",535,522,13,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 24","DEAES!E99;DEAES!D99",112,80,32,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 28","DEAES!E104;DEAES!D104",186,184,2,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 44","DEAES!E101;DEAES!D101",218,208,10,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 52","DEAES!E107;DEAES!D107",130,118,12,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 53","DEAES!E98;DEAES!D98",174,155,19,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / 93","DEAES!E108;DEAES!D108",374,371,3,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / AGG_FRANCE","DEAES!E115;DEAES!D115",3843,3820,23,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAES","DEAES / AGG_FRMETRO","DEAES!E109;DEAES!D109",3683,3620,63,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEAF","DEAF / 01","DEAF!E110;DEAF!D110",2,1,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEASS","DEASS / 01","DEASS!E112;DEASS!D112",13,10,3,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEASS","DEASS / 24","DEASS!E101;DEASS!D101",28,27,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEASS","DEASS / 53","DEASS!E100;DEASS!D100",48,46,2,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEEJE","DEEJE / 02","DEEJE!E114;DEEJE!D114",17,16,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEEJE","DEEJE / 06","DEEJE!E115;DEEJE!D115",5,3,2,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEEJE","DEEJE / 28","DEEJE!E106;DEEJE!D106",105,103,2,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEEJE","DEEJE / 32","DEEJE!E104;DEEJE!D104",272,268,4,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEEJE","DEEJE / 44","DEEJE!E103;DEEJE!D103",319,306,13,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEEJE","DEEJE / 52","DEEJE!E109;DEEJE!D109",132,114,18,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEIS","DEIS / 28","DEIS!E104;DEIS!D104",4,3,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEIS","DEIS / 53","DEIS!E98;DEIS!D98",2,1,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEMF","DEMF / 01","DEMF!E110;DEMF!D110",1,0,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEMF","DEMF / 02","DEMF!E112;DEMF!D112",1,0,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEMF","DEMF / 24","DEMF!E99;DEMF!D99",1,0,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DEMF","DEMF / 53","DEMF!E98;DEMF!D98",4,3,1,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P01","DETISF","DETISF / 24","DETISF!E99;DETISF!D99",5,2,3,"flag","statistical_particularity","admissibility may relate to booklets submitted earlier"
+"P02","DEMF","DEMF / AGG_FRANCE / interruption_rate_all / 3","DEMF!G36",22.5352112676056,20,2.5352112676056,"flag","statistical_particularity","high but plausible; check programme size before interpretation"
+"P02","Reg interruptions 1A (%)","DEAES / 94 / interruption_rate_definitive / 1","Reg interruptions 1A (%)!B13",23.3,20,3.3,"flag","statistical_particularity","high but plausible; check programme size before interpretation"
+"P02","Reg interruptions 1A (%)","DEAES / 93 / interruption_rate_definitive / 1","Reg interruptions 1A (%)!B21",23.1,20,3.1,"flag","statistical_particularity","high but plausible; check programme size before interpretation"
+"P02","Reg interruptions 1A (%)","DETISF / 93 / interruption_rate_definitive / 1","Reg interruptions 1A (%)!D21",23.3,20,3.3,"flag","statistical_particularity","high but plausible; check programme size before interpretation"
+"P02","Reg interruptions (%)","DEIS / 32 / interruption_rate_definitive / ALL","Reg interruptions (%)!P15",33.3,20,13.3,"flag","statistical_particularity","high but plausible; check programme size before interpretation"
+"P03","Reg diplomées F (%)","mixed precision of published rates","",168,191,-23,"flag","presentation_heterogeneity","observed = cells at full precision; expected = all rate cells"
+"P03","Reg diplomées F allegement","mixed precision of published rates","",52,79,-27,"flag","presentation_heterogeneity","observed = cells at full precision; expected = all rate cells"
+"P03","Reg diplomées F VAE partielle","mixed precision of published rates","",1,10,-9,"flag","presentation_heterogeneity","observed = cells at full precision; expected = all rate cells"
+"P03","Reg interruptions (%)","mixed precision of published rates","",3,139,-136,"flag","presentation_heterogeneity","observed = cells at full precision; expected = all rate cells"
+"P03","Reg interruptions 1A (%)","mixed precision of published rates","",3,120,-117,"flag","presentation_heterogeneity","observed = cells at full precision; expected = all rate cells"
+"P03","Reg présentées F (%)","mixed precision of published rates","",167,188,-21,"flag","presentation_heterogeneity","observed = cells at full precision; expected = all rate cells"
+"P03","Reg présentées F allegement","mixed precision of published rates","",58,80,-22,"flag","presentation_heterogeneity","observed = cells at full precision; expected = all rate cells"
+"P03","Reg présentées F VAE (%)","mixed precision of published rates","",3,10,-7,"flag","presentation_heterogeneity","observed = cells at full precision; expected = all rate cells"
+"P03","TOTAL","mixed precision of published rates","",7,8,-1,"flag","presentation_heterogeneity","observed = cells at full precision; expected = all rate cells"
+"P04","DEME","DEME year 3","DEME!F11",8,0,8,"flag","statistical_particularity","normal duration: 2 ans"
+"P05","Reg interruptions","DEIS / 32","Reg interruptions!P15;Reg inscrits totaux!P14",5,4,1,"flag","statistical_particularity","enrolment counts only students who started a session in 2024"

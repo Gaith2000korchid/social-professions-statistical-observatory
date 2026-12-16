@@ -1,0 +1,2047 @@
+{
+  "note": "Fully synthetic population. Not real schools. Targets are published DREES 2024 aggregates.",
+  "seed": 20261216,
+  "rng": "Mersenne-Twister/Inversion/Rejection",
+  "n_units": 1112,
+  "n_establishments": 406,
+  "design_settings": {
+    "programmes_per_establishment": 2.5,
+    "size_cv": 0.6,
+    "aux_noise_sd": 0.12,
+    "aux_noise_sd_mid": 0.38,
+    "aux_noise_sd_low": 1,
+    "unit_rate_dispersion": 30,
+    "capacity_margin": [1, 1.3]
+  },
+  "rates": {
+    "year1_share": [
+      {
+        "diploma_code": "DEAES",
+        "rate": 0.83123588,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEAF",
+        "rate": 0.47349295,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DETISF",
+        "rate": 0.54009217,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEME",
+        "rate": 0.53079365,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEETS",
+        "rate": 0.31283422,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEES",
+        "rate": 0.3575437,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEEJE",
+        "rate": 0.37417168,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DECESF",
+        "rate": 1,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEASS",
+        "rate": 0.35750828,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DPF",
+        "rate": 1,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "MJPM",
+        "rate": 1,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEMF",
+        "rate": 0.39087948,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFERUIS",
+        "rate": 0.55392517,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFDES",
+        "rate": 0.33294798,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEIS",
+        "rate": 0.34492754,
+        "source": "diploma rate"
+      }
+    ],
+    "women_share": [
+      {
+        "diploma_code": "DEAES",
+        "rate": 0.84919867,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEAF",
+        "rate": 0.76571184,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DETISF",
+        "rate": 0.89400922,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEME",
+        "rate": 0.72285714,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEETS",
+        "rate": 0.58823529,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEES",
+        "rate": 0.78642843,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEEJE",
+        "rate": 0.96609647,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DECESF",
+        "rate": 0.93830969,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEASS",
+        "rate": 0.92582004,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DPF",
+        "rate": 0.82580871,
+        "source": "all-diploma rate (diploma cell suppressed, not used)"
+      },
+      {
+        "diploma_code": "MJPM",
+        "rate": 0.86932447,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEMF",
+        "rate": 0.8762215,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFERUIS",
+        "rate": 0.71533382,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFDES",
+        "rate": 0.65317919,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEIS",
+        "rate": 0.73043478,
+        "source": "diploma rate"
+      }
+    ],
+    "definitive_interruption_propensity": [
+      {
+        "diploma_code": "DEAES",
+        "rate": 0.13907712,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEAF",
+        "rate": 0.05707567,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DETISF",
+        "rate": 0.08847926,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEME",
+        "rate": 0.09015873,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEETS",
+        "rate": 0.06149733,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEES",
+        "rate": 0.0548926,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEEJE",
+        "rate": 0.06518724,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DECESF",
+        "rate": 0.0789636,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEASS",
+        "rate": 0.06379777,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DPF",
+        "rate": 0.07396398,
+        "source": "all-diploma rate (diploma cell suppressed, not used)"
+      },
+      {
+        "diploma_code": "MJPM",
+        "rate": 0.04429679,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEMF",
+        "rate": 0.03583062,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFERUIS",
+        "rate": 0.0212766,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFDES",
+        "rate": 0.03583815,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEIS",
+        "rate": 0.04347826,
+        "source": "diploma rate"
+      }
+    ],
+    "candidate_share": [
+      {
+        "diploma_code": "DEAES",
+        "rate": 0.65096268,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEAF",
+        "rate": 0.31722959,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DETISF",
+        "rate": 0.39723502,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEME",
+        "rate": 0.42555556,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEETS",
+        "rate": 0.2540107,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEES",
+        "rate": 0.27349545,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEEJE",
+        "rate": 0.29896748,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DECESF",
+        "rate": 0.98642813,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEASS",
+        "rate": 0.30063196,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DPF",
+        "rate": 0.45098039,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "MJPM",
+        "rate": 0.70653378,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEMF",
+        "rate": 0.34527687,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFERUIS",
+        "rate": 0.46478357,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFDES",
+        "rate": 0.24393064,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEIS",
+        "rate": 0.45217391,
+        "source": "diploma rate"
+      }
+    ],
+    "success_rate": [
+      {
+        "diploma_code": "DEAES",
+        "rate": 0.881692,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEAF",
+        "rate": 0.88409704,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DETISF",
+        "rate": 0.85382831,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEME",
+        "rate": 0.87989556,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEETS",
+        "rate": 0.94736842,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEES",
+        "rate": 0.91650943,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEEJE",
+        "rate": 0.92783505,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DECESF",
+        "rate": 0.85115697,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEASS",
+        "rate": 0.9029029,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DPF",
+        "rate": 0.95652174,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "MJPM",
+        "rate": 0.90909091,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEMF",
+        "rate": 0.86792453,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFERUIS",
+        "rate": 0.80899763,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "CAFDES",
+        "rate": 0.76303318,
+        "source": "diploma rate"
+      },
+      {
+        "diploma_code": "DEIS",
+        "rate": 0.91025641,
+        "source": "diploma rate"
+      }
+    ]
+  },
+  "legal_status_targets": [
+    {
+      "diploma_code": "DEAES",
+      "legal_status": "public",
+      "n": 107
+    },
+    {
+      "diploma_code": "DEAF",
+      "legal_status": "public",
+      "n": 3
+    },
+    {
+      "diploma_code": "DETISF",
+      "legal_status": "public",
+      "n": 2
+    },
+    {
+      "diploma_code": "DEME",
+      "legal_status": "public",
+      "n": 10
+    },
+    {
+      "diploma_code": "DEETS",
+      "legal_status": "public",
+      "n": 1
+    },
+    {
+      "diploma_code": "DEES",
+      "legal_status": "public",
+      "n": 3
+    },
+    {
+      "diploma_code": "DEEJE",
+      "legal_status": "public",
+      "n": 0
+    },
+    {
+      "diploma_code": "DECESF",
+      "legal_status": "public",
+      "n": 42
+    },
+    {
+      "diploma_code": "DEASS",
+      "legal_status": "public",
+      "n": 4
+    },
+    {
+      "diploma_code": "DPF",
+      "legal_status": "public",
+      "n": 0
+    },
+    {
+      "diploma_code": "MJPM",
+      "legal_status": "public",
+      "n": 3
+    },
+    {
+      "diploma_code": "DEMF",
+      "legal_status": "public",
+      "n": 2
+    },
+    {
+      "diploma_code": "CAFERUIS",
+      "legal_status": "public",
+      "n": 1
+    },
+    {
+      "diploma_code": "CAFDES",
+      "legal_status": "public",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEIS",
+      "legal_status": "public",
+      "n": 4
+    },
+    {
+      "diploma_code": "DEAES",
+      "legal_status": "private_nonprofit",
+      "n": 216
+    },
+    {
+      "diploma_code": "DEAF",
+      "legal_status": "private_nonprofit",
+      "n": 92
+    },
+    {
+      "diploma_code": "DETISF",
+      "legal_status": "private_nonprofit",
+      "n": 58
+    },
+    {
+      "diploma_code": "DEME",
+      "legal_status": "private_nonprofit",
+      "n": 91
+    },
+    {
+      "diploma_code": "DEETS",
+      "legal_status": "private_nonprofit",
+      "n": 19
+    },
+    {
+      "diploma_code": "DEES",
+      "legal_status": "private_nonprofit",
+      "n": 89
+    },
+    {
+      "diploma_code": "DEEJE",
+      "legal_status": "private_nonprofit",
+      "n": 59
+    },
+    {
+      "diploma_code": "DECESF",
+      "legal_status": "private_nonprofit",
+      "n": 46
+    },
+    {
+      "diploma_code": "DEASS",
+      "legal_status": "private_nonprofit",
+      "n": 70
+    },
+    {
+      "diploma_code": "DPF",
+      "legal_status": "private_nonprofit",
+      "n": 4
+    },
+    {
+      "diploma_code": "MJPM",
+      "legal_status": "private_nonprofit",
+      "n": 25
+    },
+    {
+      "diploma_code": "DEMF",
+      "legal_status": "private_nonprofit",
+      "n": 15
+    },
+    {
+      "diploma_code": "CAFERUIS",
+      "legal_status": "private_nonprofit",
+      "n": 65
+    },
+    {
+      "diploma_code": "CAFDES",
+      "legal_status": "private_nonprofit",
+      "n": 25
+    },
+    {
+      "diploma_code": "DEIS",
+      "legal_status": "private_nonprofit",
+      "n": 24
+    },
+    {
+      "diploma_code": "DEAES",
+      "legal_status": "private_other",
+      "n": 16
+    },
+    {
+      "diploma_code": "DEAF",
+      "legal_status": "private_other",
+      "n": 2
+    },
+    {
+      "diploma_code": "DETISF",
+      "legal_status": "private_other",
+      "n": 2
+    },
+    {
+      "diploma_code": "DEME",
+      "legal_status": "private_other",
+      "n": 1
+    },
+    {
+      "diploma_code": "DEETS",
+      "legal_status": "private_other",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEES",
+      "legal_status": "private_other",
+      "n": 1
+    },
+    {
+      "diploma_code": "DEEJE",
+      "legal_status": "private_other",
+      "n": 1
+    },
+    {
+      "diploma_code": "DECESF",
+      "legal_status": "private_other",
+      "n": 2
+    },
+    {
+      "diploma_code": "DEASS",
+      "legal_status": "private_other",
+      "n": 1
+    },
+    {
+      "diploma_code": "DPF",
+      "legal_status": "private_other",
+      "n": 1
+    },
+    {
+      "diploma_code": "MJPM",
+      "legal_status": "private_other",
+      "n": 4
+    },
+    {
+      "diploma_code": "DEMF",
+      "legal_status": "private_other",
+      "n": 0
+    },
+    {
+      "diploma_code": "CAFERUIS",
+      "legal_status": "private_other",
+      "n": 1
+    },
+    {
+      "diploma_code": "CAFDES",
+      "legal_status": "private_other",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEIS",
+      "legal_status": "private_other",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEAES",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEAF",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DETISF",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEME",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEETS",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEES",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEEJE",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DECESF",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEASS",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DPF",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "MJPM",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEMF",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "CAFERUIS",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "CAFDES",
+      "legal_status": "undefined",
+      "n": 0
+    },
+    {
+      "diploma_code": "DEIS",
+      "legal_status": "undefined",
+      "n": 0
+    }
+  ],
+  "enrolment_trend_2023_2024": [
+    {
+      "diploma_code": "DEAES",
+      "growth_2023_2024": -0.05872228
+    },
+    {
+      "diploma_code": "DEAF",
+      "growth_2023_2024": 0.12155358
+    },
+    {
+      "diploma_code": "DETISF",
+      "growth_2023_2024": -0.0100365
+    },
+    {
+      "diploma_code": "DEME",
+      "growth_2023_2024": -0.02234637
+    },
+    {
+      "diploma_code": "DEETS",
+      "growth_2023_2024": -0.03108808
+    },
+    {
+      "diploma_code": "DEES",
+      "growth_2023_2024": 0.0284596
+    },
+    {
+      "diploma_code": "DEEJE",
+      "growth_2023_2024": -0.00429646
+    },
+    {
+      "diploma_code": "DECESF",
+      "growth_2023_2024": -0.0831448
+    },
+    {
+      "diploma_code": "DEASS",
+      "growth_2023_2024": -0.02307805
+    },
+    {
+      "diploma_code": "DPF",
+      "growth_2023_2024": -0.01923077
+    },
+    {
+      "diploma_code": "MJPM",
+      "growth_2023_2024": -0.12074002
+    },
+    {
+      "diploma_code": "DEMF",
+      "growth_2023_2024": -0.00324675
+    },
+    {
+      "diploma_code": "CAFERUIS",
+      "growth_2023_2024": 0.01263001
+    },
+    {
+      "diploma_code": "CAFDES",
+      "growth_2023_2024": 0.12046632
+    },
+    {
+      "diploma_code": "DEIS",
+      "growth_2023_2024": -0.03631285
+    }
+  ],
+  "cell_targets": [
+    {
+      "geo_code": "01",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 1,
+      "enrolled": 0
+    },
+    {
+      "geo_code": "01",
+      "diploma_code": "DEAES",
+      "n_programmes": 3,
+      "enrolled": 36
+    },
+    {
+      "geo_code": "01",
+      "diploma_code": "DEASS",
+      "n_programmes": 1,
+      "enrolled": 54
+    },
+    {
+      "geo_code": "01",
+      "diploma_code": "DECESF",
+      "n_programmes": 1,
+      "enrolled": 9
+    },
+    {
+      "geo_code": "01",
+      "diploma_code": "DEEJE",
+      "n_programmes": 1,
+      "enrolled": 35
+    },
+    {
+      "geo_code": "01",
+      "diploma_code": "DEES",
+      "n_programmes": 1,
+      "enrolled": 56
+    },
+    {
+      "geo_code": "02",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 1,
+      "enrolled": 18
+    },
+    {
+      "geo_code": "02",
+      "diploma_code": "DEAES",
+      "n_programmes": 3,
+      "enrolled": 84
+    },
+    {
+      "geo_code": "02",
+      "diploma_code": "DEASS",
+      "n_programmes": 1,
+      "enrolled": 47
+    },
+    {
+      "geo_code": "02",
+      "diploma_code": "DEEJE",
+      "n_programmes": 1,
+      "enrolled": 42
+    },
+    {
+      "geo_code": "02",
+      "diploma_code": "DEES",
+      "n_programmes": 1,
+      "enrolled": 51
+    },
+    {
+      "geo_code": "02",
+      "diploma_code": "DEME",
+      "n_programmes": 1,
+      "enrolled": 14
+    },
+    {
+      "geo_code": "02",
+      "diploma_code": "DETISF",
+      "n_programmes": 1,
+      "enrolled": 8
+    },
+    {
+      "geo_code": "03",
+      "diploma_code": "DEAF",
+      "n_programmes": 1,
+      "enrolled": 27
+    },
+    {
+      "geo_code": "03",
+      "diploma_code": "DEASS",
+      "n_programmes": 1,
+      "enrolled": 38
+    },
+    {
+      "geo_code": "03",
+      "diploma_code": "DEEJE",
+      "n_programmes": 1,
+      "enrolled": 41
+    },
+    {
+      "geo_code": "03",
+      "diploma_code": "DEES",
+      "n_programmes": 1,
+      "enrolled": 37
+    },
+    {
+      "geo_code": "03",
+      "diploma_code": "DEME",
+      "n_programmes": 1,
+      "enrolled": 0
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "CAFDES",
+      "n_programmes": 1,
+      "enrolled": 16
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 1,
+      "enrolled": 27
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DEAES",
+      "n_programmes": 2,
+      "enrolled": 208
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DEAF",
+      "n_programmes": 1,
+      "enrolled": 109
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DEASS",
+      "n_programmes": 1,
+      "enrolled": 141
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DECESF",
+      "n_programmes": 1,
+      "enrolled": 16
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DEEJE",
+      "n_programmes": 1,
+      "enrolled": 107
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DEES",
+      "n_programmes": 1,
+      "enrolled": 160
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DEETS",
+      "n_programmes": 1,
+      "enrolled": 5
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DEIS",
+      "n_programmes": 1,
+      "enrolled": 7
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DEME",
+      "n_programmes": 2,
+      "enrolled": 162
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DEMF",
+      "n_programmes": 1,
+      "enrolled": 10
+    },
+    {
+      "geo_code": "04",
+      "diploma_code": "DETISF",
+      "n_programmes": 2,
+      "enrolled": 63
+    },
+    {
+      "geo_code": "06",
+      "diploma_code": "DEAES",
+      "n_programmes": 1,
+      "enrolled": 18
+    },
+    {
+      "geo_code": "06",
+      "diploma_code": "DEAF",
+      "n_programmes": 1,
+      "enrolled": 30
+    },
+    {
+      "geo_code": "06",
+      "diploma_code": "DEASS",
+      "n_programmes": 1,
+      "enrolled": 26
+    },
+    {
+      "geo_code": "06",
+      "diploma_code": "DEEJE",
+      "n_programmes": 1,
+      "enrolled": 21
+    },
+    {
+      "geo_code": "06",
+      "diploma_code": "DEES",
+      "n_programmes": 1,
+      "enrolled": 39
+    },
+    {
+      "geo_code": "06",
+      "diploma_code": "DEIS",
+      "n_programmes": 1,
+      "enrolled": 0
+    },
+    {
+      "geo_code": "06",
+      "diploma_code": "DEME",
+      "n_programmes": 1,
+      "enrolled": 21
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "CAFDES",
+      "n_programmes": 2,
+      "enrolled": 141
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 14,
+      "enrolled": 682
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DEAES",
+      "n_programmes": 27,
+      "enrolled": 1007
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DEAF",
+      "n_programmes": 6,
+      "enrolled": 413
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DEASS",
+      "n_programmes": 12,
+      "enrolled": 1111
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DECESF",
+      "n_programmes": 10,
+      "enrolled": 265
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DEEJE",
+      "n_programmes": 13,
+      "enrolled": 1786
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DEES",
+      "n_programmes": 13,
+      "enrolled": 3050
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DEETS",
+      "n_programmes": 1,
+      "enrolled": 18
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DEIS",
+      "n_programmes": 4,
+      "enrolled": 78
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DEME",
+      "n_programmes": 15,
+      "enrolled": 853
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DEMF",
+      "n_programmes": 3,
+      "enrolled": 91
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DETISF",
+      "n_programmes": 5,
+      "enrolled": 106
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "DPF",
+      "n_programmes": 1,
+      "enrolled": 14
+    },
+    {
+      "geo_code": "11",
+      "diploma_code": "MJPM",
+      "n_programmes": 3,
+      "enrolled": 344
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "CAFDES",
+      "n_programmes": 1,
+      "enrolled": 43
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 2,
+      "enrolled": 105
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DEAES",
+      "n_programmes": 6,
+      "enrolled": 225
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DEAF",
+      "n_programmes": 2,
+      "enrolled": 188
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DEASS",
+      "n_programmes": 2,
+      "enrolled": 253
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DECESF",
+      "n_programmes": 4,
+      "enrolled": 63
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DEEJE",
+      "n_programmes": 2,
+      "enrolled": 196
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DEES",
+      "n_programmes": 3,
+      "enrolled": 737
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DEETS",
+      "n_programmes": 2,
+      "enrolled": 24
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DEIS",
+      "n_programmes": 1,
+      "enrolled": 9
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DEME",
+      "n_programmes": 2,
+      "enrolled": 271
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "DETISF",
+      "n_programmes": 3,
+      "enrolled": 48
+    },
+    {
+      "geo_code": "24",
+      "diploma_code": "MJPM",
+      "n_programmes": 1,
+      "enrolled": 19
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "CAFDES",
+      "n_programmes": 2,
+      "enrolled": 49
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 2,
+      "enrolled": 78
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DEAES",
+      "n_programmes": 8,
+      "enrolled": 288
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DEAF",
+      "n_programmes": 4,
+      "enrolled": 225
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DEASS",
+      "n_programmes": 2,
+      "enrolled": 242
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DECESF",
+      "n_programmes": 4,
+      "enrolled": 54
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DEEJE",
+      "n_programmes": 2,
+      "enrolled": 225
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DEES",
+      "n_programmes": 2,
+      "enrolled": 424
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DEETS",
+      "n_programmes": 2,
+      "enrolled": 56
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DEIS",
+      "n_programmes": 2,
+      "enrolled": 20
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DEME",
+      "n_programmes": 3,
+      "enrolled": 203
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "DETISF",
+      "n_programmes": 2,
+      "enrolled": 16
+    },
+    {
+      "geo_code": "27",
+      "diploma_code": "MJPM",
+      "n_programmes": 1,
+      "enrolled": 0
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "CAFDES",
+      "n_programmes": 2,
+      "enrolled": 15
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 3,
+      "enrolled": 175
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DEAES",
+      "n_programmes": 12,
+      "enrolled": 364
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DEAF",
+      "n_programmes": 4,
+      "enrolled": 352
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DEASS",
+      "n_programmes": 3,
+      "enrolled": 305
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DECESF",
+      "n_programmes": 6,
+      "enrolled": 68
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DEEJE",
+      "n_programmes": 1,
+      "enrolled": 126
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DEES",
+      "n_programmes": 4,
+      "enrolled": 611
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DEETS",
+      "n_programmes": 2,
+      "enrolled": 33
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DEIS",
+      "n_programmes": 2,
+      "enrolled": 11
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DEME",
+      "n_programmes": 5,
+      "enrolled": 282
+    },
+    {
+      "geo_code": "28",
+      "diploma_code": "DETISF",
+      "n_programmes": 4,
+      "enrolled": 38
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "CAFDES",
+      "n_programmes": 2,
+      "enrolled": 110
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 10,
+      "enrolled": 244
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DEAES",
+      "n_programmes": 36,
+      "enrolled": 981
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DEAF",
+      "n_programmes": 28,
+      "enrolled": 938
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DEASS",
+      "n_programmes": 10,
+      "enrolled": 778
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DECESF",
+      "n_programmes": 6,
+      "enrolled": 132
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DEEJE",
+      "n_programmes": 2,
+      "enrolled": 372
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DEES",
+      "n_programmes": 14,
+      "enrolled": 1809
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DEETS",
+      "n_programmes": 1,
+      "enrolled": 17
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DEIS",
+      "n_programmes": 2,
+      "enrolled": 4
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DEME",
+      "n_programmes": 11,
+      "enrolled": 722
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DEMF",
+      "n_programmes": 2,
+      "enrolled": 38
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DETISF",
+      "n_programmes": 8,
+      "enrolled": 216
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "DPF",
+      "n_programmes": 1,
+      "enrolled": 0
+    },
+    {
+      "geo_code": "32",
+      "diploma_code": "MJPM",
+      "n_programmes": 3,
+      "enrolled": 62
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "CAFDES",
+      "n_programmes": 2,
+      "enrolled": 73
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 5,
+      "enrolled": 192
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DEAES",
+      "n_programmes": 49,
+      "enrolled": 754
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DEAF",
+      "n_programmes": 15,
+      "enrolled": 335
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DEASS",
+      "n_programmes": 6,
+      "enrolled": 457
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DECESF",
+      "n_programmes": 10,
+      "enrolled": 142
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DEEJE",
+      "n_programmes": 5,
+      "enrolled": 557
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DEES",
+      "n_programmes": 9,
+      "enrolled": 1293
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DEETS",
+      "n_programmes": 3,
+      "enrolled": 56
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DEIS",
+      "n_programmes": 3,
+      "enrolled": 19
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DEME",
+      "n_programmes": 8,
+      "enrolled": 403
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DEMF",
+      "n_programmes": 1,
+      "enrolled": 0
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "DETISF",
+      "n_programmes": 6,
+      "enrolled": 55
+    },
+    {
+      "geo_code": "44",
+      "diploma_code": "MJPM",
+      "n_programmes": 4,
+      "enrolled": 18
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "CAFDES",
+      "n_programmes": 1,
+      "enrolled": 41
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 3,
+      "enrolled": 151
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DEAES",
+      "n_programmes": 17,
+      "enrolled": 570
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DEAF",
+      "n_programmes": 8,
+      "enrolled": 245
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DEASS",
+      "n_programmes": 4,
+      "enrolled": 310
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DECESF",
+      "n_programmes": 4,
+      "enrolled": 115
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DEEJE",
+      "n_programmes": 2,
+      "enrolled": 361
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DEES",
+      "n_programmes": 5,
+      "enrolled": 662
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DEIS",
+      "n_programmes": 1,
+      "enrolled": 26
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DEME",
+      "n_programmes": 4,
+      "enrolled": 199
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DEMF",
+      "n_programmes": 1,
+      "enrolled": 31
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "DETISF",
+      "n_programmes": 2,
+      "enrolled": 47
+    },
+    {
+      "geo_code": "52",
+      "diploma_code": "MJPM",
+      "n_programmes": 3,
+      "enrolled": 45
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "CAFDES",
+      "n_programmes": 2,
+      "enrolled": 40
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 4,
+      "enrolled": 96
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DEAES",
+      "n_programmes": 23,
+      "enrolled": 500
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DEAF",
+      "n_programmes": 5,
+      "enrolled": 293
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DEASS",
+      "n_programmes": 4,
+      "enrolled": 460
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DECESF",
+      "n_programmes": 6,
+      "enrolled": 108
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DEEJE",
+      "n_programmes": 4,
+      "enrolled": 264
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DEES",
+      "n_programmes": 4,
+      "enrolled": 764
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DEETS",
+      "n_programmes": 1,
+      "enrolled": 52
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DEIS",
+      "n_programmes": 1,
+      "enrolled": 18
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DEME",
+      "n_programmes": 7,
+      "enrolled": 354
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DEMF",
+      "n_programmes": 1,
+      "enrolled": 28
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DETISF",
+      "n_programmes": 4,
+      "enrolled": 65
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "DPF",
+      "n_programmes": 1,
+      "enrolled": 9
+    },
+    {
+      "geo_code": "53",
+      "diploma_code": "MJPM",
+      "n_programmes": 1,
+      "enrolled": 19
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "CAFDES",
+      "n_programmes": 2,
+      "enrolled": 64
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 5,
+      "enrolled": 197
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DEAES",
+      "n_programmes": 41,
+      "enrolled": 1339
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DEAF",
+      "n_programmes": 7,
+      "enrolled": 552
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DEASS",
+      "n_programmes": 4,
+      "enrolled": 557
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DECESF",
+      "n_programmes": 12,
+      "enrolled": 213
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DEEJE",
+      "n_programmes": 4,
+      "enrolled": 429
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DEES",
+      "n_programmes": 7,
+      "enrolled": 1464
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DEETS",
+      "n_programmes": 2,
+      "enrolled": 37
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DEIS",
+      "n_programmes": 3,
+      "enrolled": 32
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DEME",
+      "n_programmes": 8,
+      "enrolled": 577
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DEMF",
+      "n_programmes": 3,
+      "enrolled": 17
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DETISF",
+      "n_programmes": 4,
+      "enrolled": 89
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "DPF",
+      "n_programmes": 1,
+      "enrolled": 10
+    },
+    {
+      "geo_code": "75",
+      "diploma_code": "MJPM",
+      "n_programmes": 6,
+      "enrolled": 129
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "CAFDES",
+      "n_programmes": 2,
+      "enrolled": 96
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 2,
+      "enrolled": 201
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DEAES",
+      "n_programmes": 24,
+      "enrolled": 1136
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DEAF",
+      "n_programmes": 7,
+      "enrolled": 419
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DEASS",
+      "n_programmes": 6,
+      "enrolled": 497
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DECESF",
+      "n_programmes": 10,
+      "enrolled": 202
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DEEJE",
+      "n_programmes": 7,
+      "enrolled": 639
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DEES",
+      "n_programmes": 11,
+      "enrolled": 1492
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DEETS",
+      "n_programmes": 2,
+      "enrolled": 40
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DEIS",
+      "n_programmes": 1,
+      "enrolled": 14
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DEME",
+      "n_programmes": 10,
+      "enrolled": 902
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DEMF",
+      "n_programmes": 2,
+      "enrolled": 30
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "DETISF",
+      "n_programmes": 6,
+      "enrolled": 115
+    },
+    {
+      "geo_code": "76",
+      "diploma_code": "MJPM",
+      "n_programmes": 1,
+      "enrolled": 26
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "CAFDES",
+      "n_programmes": 3,
+      "enrolled": 71
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 8,
+      "enrolled": 326
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DEAES",
+      "n_programmes": 61,
+      "enrolled": 1077
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DEAF",
+      "n_programmes": 5,
+      "enrolled": 381
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DEASS",
+      "n_programmes": 11,
+      "enrolled": 753
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DECESF",
+      "n_programmes": 10,
+      "enrolled": 163
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DEEJE",
+      "n_programmes": 7,
+      "enrolled": 698
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DEES",
+      "n_programmes": 9,
+      "enrolled": 1632
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DEETS",
+      "n_programmes": 2,
+      "enrolled": 14
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DEIS",
+      "n_programmes": 2,
+      "enrolled": 32
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DEME",
+      "n_programmes": 14,
+      "enrolled": 752
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DEMF",
+      "n_programmes": 2,
+      "enrolled": 55
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DETISF",
+      "n_programmes": 10,
+      "enrolled": 142
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "DPF",
+      "n_programmes": 1,
+      "enrolled": 18
+    },
+    {
+      "geo_code": "84",
+      "diploma_code": "MJPM",
+      "n_programmes": 5,
+      "enrolled": 178
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "CAFDES",
+      "n_programmes": 3,
+      "enrolled": 106
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "CAFERUIS",
+      "n_programmes": 6,
+      "enrolled": 234
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DEAES",
+      "n_programmes": 22,
+      "enrolled": 631
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DEAF",
+      "n_programmes": 2,
+      "enrolled": 157
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DEASS",
+      "n_programmes": 5,
+      "enrolled": 584
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DECESF",
+      "n_programmes": 6,
+      "enrolled": 71
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DEEJE",
+      "n_programmes": 5,
+      "enrolled": 550
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DEES",
+      "n_programmes": 6,
+      "enrolled": 1165
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DEETS",
+      "n_programmes": 1,
+      "enrolled": 22
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DEIS",
+      "n_programmes": 4,
+      "enrolled": 75
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DEME",
+      "n_programmes": 8,
+      "enrolled": 564
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DEMF",
+      "n_programmes": 1,
+      "enrolled": 7
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "DETISF",
+      "n_programmes": 4,
+      "enrolled": 72
+    },
+    {
+      "geo_code": "93",
+      "diploma_code": "MJPM",
+      "n_programmes": 4,
+      "enrolled": 63
+    },
+    {
+      "geo_code": "94",
+      "diploma_code": "DEAES",
+      "n_programmes": 4,
+      "enrolled": 79
+    },
+    {
+      "geo_code": "94",
+      "diploma_code": "DEAF",
+      "n_programmes": 1,
+      "enrolled": 14
+    },
+    {
+      "geo_code": "94",
+      "diploma_code": "DEASS",
+      "n_programmes": 1,
+      "enrolled": 33
+    },
+    {
+      "geo_code": "94",
+      "diploma_code": "DEEJE",
+      "n_programmes": 1,
+      "enrolled": 40
+    },
+    {
+      "geo_code": "94",
+      "diploma_code": "DEES",
+      "n_programmes": 1,
+      "enrolled": 57
+    },
+    {
+      "geo_code": "94",
+      "diploma_code": "DEME",
+      "n_programmes": 2,
+      "enrolled": 21
+    },
+    {
+      "geo_code": "94",
+      "diploma_code": "DETISF",
+      "n_programmes": 1,
+      "enrolled": 5
+    }
+  ]
+}
