@@ -1,0 +1,4 @@
+source_id,sheet,cell,class,evidence
+series_longues_1967_2025,Chrono formations,A46,rich_text_space_run,"sharedStrings.xml: the note is split into rich-text runs and one run is <t xml:space=""preserve""> </t>; readxl 1.6.0 drops that run (""écoled'Auverne""), the internal reader keeps the space (""école d'Auverne"")"
+series_longues_1967_2025,Chrono diplômés,A45,rich_text_space_run,same shared string as Chrono formations A46
+series_longues_1967_2025,Chrono proportion femmes,A45,rich_text_space_run,same shared string as Chrono formations A46
