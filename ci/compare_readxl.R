@@ -3,7 +3,20 @@
 # development machine (Smart App Control blocks its DLL), so this comparison
 # runs only on Linux. The folder ci/ is excluded from renv's dependency scan
 # (.renvignore): readxl is installed by the CI job, not recorded in renv.lock.
-# Usage: Rscript ci/compare_readxl.R   (exit status 1 on any difference)
+# Usage: Rscript ci/compare_readxl.R   (exit status 1 on any unexplained difference)
+#
+# Every differing cell is written to results/quality/xlsx_reader_vs_readxl_details.csv
+# with a class. Only three classes are accepted, each checked on the values:
+#   xml_end_of_line      readxl keeps the literal CR of a CRLF line break; the
+#                        internal reader applies XML 1.0 end-of-line handling
+#                        (section 2.11: CRLF -> LF). Accepted only if the values
+#                        are equal once CRLF is replaced by LF.
+#   whitespace_only_cell the cell holds only spaces (xml:space="preserve"); the
+#                        internal reader keeps them, readxl returns an empty cell.
+#   rich_text_space_run  listed cell by cell in ci/readxl_known_differences.csv
+#                        (readxl drops a rich-text run made of one space); accepted
+#                        only if the values are equal once all whitespace is removed.
+# Any other difference is 'unexplained' and fails the job.
 
 source(file.path("R", "paths.R"))
 setwd(find_project_root())
@@ -52,9 +65,23 @@ write_csv_utf8(res, proj_path("results", "quality", "xlsx_reader_vs_readxl.csv")
 print(res, row.names = FALSE)
 det <- if (length(details)) do.call(rbind, details) else
   data.frame(source_id = character(), sheet = character(), cell = character(), internal = character(), readxl = character())
+known <- utils::read.csv(file.path("ci", "readxl_known_differences.csv"), colClasses = "character", encoding = "UTF-8")
+cls <- function(src, sh, cell, a, b) {
+  if (!is.na(a) && !is.na(b) && identical(gsub("\r\n", "\n", b, fixed = TRUE), a)) return("xml_end_of_line")
+  if (!is.na(a) && is.na(b) && grepl("^[ ]+$", a)) return("whitespace_only_cell")
+  listed <- any(known$source_id == src & known$sheet == sh & known$cell == cell & known$class == "rich_text_space_run")
+  if (listed && !is.na(a) && !is.na(b) && identical(gsub("[[:space:]]", "", a), gsub("[[:space:]]", "", b))) return("rich_text_space_run")
+  "unexplained"
+}
+det$class <- if (nrow(det)) mapply(cls, det$source_id, det$sheet, det$cell, det$internal, det$readxl, USE.NAMES = FALSE) else character()
 write_csv_utf8(det, proj_path("results", "quality", "xlsx_reader_vs_readxl_details.csv"))
-if (nrow(det)) { cat("\nCells that differ (internal reader vs readxl):\n"); print(det, row.names = FALSE) }
+if (nrow(det)) { cat("\nCells that differ (internal reader vs readxl; first 50 characters, escaped):\n")
+  short <- function(v) ifelse(is.na(v), "<NA>", encodeString(substr(v, 1, 50)))
+  print(data.frame(det[, c("source_id", "sheet", "cell", "class")], internal = short(det$internal), readxl = short(det$readxl)), row.names = FALSE) }
 bad <- res$n_missing + res$n_extra + res$n_different
-cat(sprintf("readxl %s: %d sheets, %d internal cells, %d differences\n",
+cat(sprintf("readxl %s: %d sheets, %d internal cells, %d differing cells\n",
             as.character(utils::packageVersion("readxl")), nrow(res), sum(res$n_internal), sum(bad)))
-if (any(bad > 0)) quit(status = 1)
+print(table(class = factor(det$class, levels = c("xml_end_of_line", "whitespace_only_cell", "rich_text_space_run", "unexplained"))))
+stopifnot(nrow(det) == sum(bad))
+if (any(det$class == "unexplained")) { cat("Unexplained differences: see the details above.\n"); quit(status = 1) }
+cat("All differences are explained representation differences; no cell value differs.\n")
