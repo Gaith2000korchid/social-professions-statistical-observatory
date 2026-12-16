@@ -31,7 +31,7 @@ kt <- function(x, caption = NULL, ...) {
 # cross-reference id (fig-<id>). The path is written relative to the folder of
 # the document that pandoc converts (SPSO_DOC_DIR, set by render_reports.R:
 # "reports" for the native Quarto route, "reports/_knit" for the fallback),
-# because pandoc on Linux reads an absolute path as relative ("./home/...").
+# because pandoc on Linux reads an absolute path as a relative one (it prefixes "./").
 fig <- function(file, caption, id, dir = c("results", "figures")) {
   stopifnot(file.exists(do.call(file.path, c(list(spso_root), as.list(dir), file))))
   doc_dir <- Sys.getenv("SPSO_DOC_DIR", "reports")
