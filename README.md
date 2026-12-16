@@ -1,5 +1,9 @@
 # Social Professions Statistical Observatory
 
+[![ci](https://github.com/Gaith2000korchid/social-professions-statistical-observatory/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Gaith2000korchid/social-professions-statistical-observatory/actions/workflows/ci.yml)
+
+**Website:** [gaith2000korchid.github.io/social-professions-statistical-observatory](https://gaith2000korchid.github.io/social-professions-statistical-observatory/) · **Reports (French):** [statistical report](https://gaith2000korchid.github.io/social-professions-statistical-observatory/reports/statistical_report.html) · [survey methodology](https://gaith2000korchid.github.io/social-professions-statistical-observatory/reports/survey_methodology.html) · **Release:** [v1.0.0](https://github.com/Gaith2000korchid/social-professions-statistical-observatory/releases/tag/v1.0.0)
+
 Reproducible R pipeline for the official statistics on **training for social
 work professions in France** (DREES *enquête Écoles*). It covers:
 
@@ -19,13 +23,13 @@ work professions in France** (DREES *enquête Écoles*). It covers:
 | **Data** | Published aggregate tables only (no microdata). Raw and harmonised DREES files are rebuilt by the pipeline, not redistributed. The simulation uses a **synthetic** population. |
 | **Methods** | Quality rules and anomaly register; reproduction of 45 published figures; Horvitz-Thompson / Hájek; MCAR / MAR / MNAR non-response; imputation (incl. ABB multiple imputation); post-stratification, raking, linear and logit calibration; rescaled bootstrap; 500-replicate Monte Carlo. |
 | **Engineering** | `renv`, testthat suite (67 tests, 0 skipped with data required), SQLite database with SQL/R cross-check, integrity checks of the simulation, GitHub Actions workflow. |
-| **Start here** | Reports in `reports/` ([statistical report](reports/statistical_report.html), [survey methodology](reports/survey_methodology.html), in French), [key results](#key-results-verified-on-the-outputs-of-this-repository), [limitations](docs/limitations.md). |
+| **Start here** | [Website](https://gaith2000korchid.github.io/social-professions-statistical-observatory/) and reports, in French ([statistical report](https://gaith2000korchid.github.io/social-professions-statistical-observatory/reports/statistical_report.html), [survey methodology](https://gaith2000korchid.github.io/social-professions-statistical-observatory/reports/survey_methodology.html)), [key results](#key-results-verified-on-the-outputs-of-this-repository), [limitations](docs/limitations.md). |
 
 > **Status: phases 1-9 done locally** (sources, import and quality, public
 > data analysis, synthetic population and sampling, non-response and
 > imputation, weighting and calibration, SQL and reproducibility, reports).
-> The GitHub Actions workflow **passes on Ubuntu 24.04** (first green run on
-> 2026-12-16, private repository). Phase 10 (public release) awaits approval. See
+> The GitHub Actions workflow **passes on Ubuntu 24.04**. Phase 10: public
+> repository, GitHub Pages site and release v1.0.0 (2026-12-16). See
 > [PROGRESS.md](PROGRESS.md) (in French).
 
 This is a demonstration project. It does **not** reproduce the official DREES
@@ -154,10 +158,11 @@ The individual steps can be run separately:
   limits.
 
 Both are self-contained HTML files (embedded figures, MathML formulas). They
-only read files produced by the pipeline. GitHub displays `.html` files as
-source code: to read a report, download it (*Download raw file*) and open it
-in a browser. A GitHub Pages site serving the two files is planned but not
-configured yet (see [docs/publication.md](docs/publication.md)).
+only read files produced by the pipeline. They are published on GitHub Pages:
+[statistical report](https://gaith2000korchid.github.io/social-professions-statistical-observatory/reports/statistical_report.html),
+[survey methodology](https://gaith2000korchid.github.io/social-professions-statistical-observatory/reports/survey_methodology.html)
+(workflow `.github/workflows/pages.yml`, which deploys only `site/index.html`
+and these two files).
 
 ## Data sources
 
@@ -295,6 +300,7 @@ R/           functions (no side effects when sourced; loaded by R/io.R)
 scripts/     pipeline steps, entry points run_all.R and run_tests.R
 sql/         schema.sql, indicators.sql, quality_checks.sql
 reports/     Quarto sources (.qmd), shared helpers, rendered HTML
+site/        landing page of the GitHub Pages site
 tests/       testthat suite
 ci/          CI-only helpers (comparison of outputs with tolerance, readxl comparison)
 data/        raw, interim, processed (not versioned, rebuilt by 01-03) | synthetic

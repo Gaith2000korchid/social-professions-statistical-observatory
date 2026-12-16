@@ -74,7 +74,16 @@ cls <- function(src, sh, cell, a, b) {
   "unexplained"
 }
 det$class <- if (nrow(det)) mapply(cls, det$source_id, det$sheet, det$cell, det$internal, det$readxl, USE.NAMES = FALSE) else character()
-write_csv_utf8(det, proj_path("results", "quality", "xlsx_reader_vs_readxl_details.csv"))
+# The details file is uploaded as a CI artifact: it keeps only a 50-character
+# escaped excerpt, the length and an MD5 of each text (DREES text is not
+# redistributed in full, see docs/data_reuse.md).
+excerpt <- function(v) ifelse(is.na(v), NA, encodeString(substr(v, 1, 50)))
+md5 <- function(v) vapply(v, function(s) if (is.na(s)) NA_character_ else {
+  tf <- tempfile(); writeBin(charToRaw(enc2utf8(s)), tf); on.exit(unlink(tf)); unname(tools::md5sum(tf)) }, "", USE.NAMES = FALSE)
+write_csv_utf8(data.frame(det[, c("source_id", "sheet", "cell", "class")],
+                          internal_excerpt = excerpt(det$internal), internal_nchar = nchar(det$internal), internal_md5 = md5(det$internal),
+                          readxl_excerpt = excerpt(det$readxl), readxl_nchar = nchar(det$readxl), readxl_md5 = md5(det$readxl)),
+               proj_path("results", "quality", "xlsx_reader_vs_readxl_details.csv"))
 if (nrow(det)) { cat("\nCells that differ (internal reader vs readxl; first 50 characters, escaped):\n")
   short <- function(v) ifelse(is.na(v), "<NA>", encodeString(substr(v, 1, 50)))
   print(data.frame(det[, c("source_id", "sheet", "cell", "class")], internal = short(det$internal), readxl = short(det$readxl)), row.names = FALSE) }

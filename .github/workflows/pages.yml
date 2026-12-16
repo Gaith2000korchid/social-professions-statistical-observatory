@@ -1,0 +1,52 @@
+# GitHub Pages: publishes only the landing page (site/index.html) and the two
+# self-contained reports. No data file, no code, no CI output is deployed.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "reports/statistical_report.html"
+      - "reports/survey_methodology.html"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+      - name: Assemble the site (landing page + two reports only)
+        run: |
+          mkdir -p _site/reports
+          cp site/index.html _site/index.html
+          cp reports/statistical_report.html reports/survey_methodology.html _site/reports/
+          find _site -type f | sort
+          test "$(find _site -type f | wc -l)" -eq 3
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
